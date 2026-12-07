@@ -303,14 +303,14 @@ html.ld{overflow:hidden}
 .lrow:hover{background:color-mix(in srgb,var(--card) 70%,transparent)}
 .lrow .cc{color:var(--mut);font-size:15px}
 .lname{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
-.lname h3{margin:0;font:400 clamp(40px,6.2vw,104px)/.95 "Bebas Neue",Impact,sans-serif;letter-spacing:.005em;transition:translate .45s var(--ease),color .3s}
-[dir=rtl] .lname h3{font:700 clamp(28px,3.8vw,60px)/1.3 "IBM Plex Sans Arabic",sans-serif}
+.lname h3{margin:0;font:400 clamp(36px,4.6vw,80px)/.95 "Bebas Neue",Impact,sans-serif;letter-spacing:.005em;transition:translate .45s var(--ease),color .3s}
+[dir=rtl] .lname h3{font:700 clamp(26px,3.2vw,50px)/1.3 "IBM Plex Sans Arabic",sans-serif}
 .lrow:hover .lname h3{translate:12px 0;color:var(--red)}
 [dir=rtl] .lrow:hover .lname h3{translate:-12px 0}
 .lname .box{border:1.5px solid var(--ink);padding:5px 12px;font-size:13px;font-weight:500;white-space:nowrap}
 .lmeta{color:var(--mut);font-size:15px;line-height:1.5}
 .lrow.linked{cursor:pointer}
-.lgo{display:inline-block;margin-top:4px;font-size:13px;color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;transition:color .3s}
+.lgo{display:table;margin-top:6px;font-size:13px;color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;transition:color .3s}
 .lrow.linked:hover .lgo{color:var(--red)}
 .lmeta i{font-style:normal;display:block;font-size:13px;color:var(--ink);opacity:.6;margin-top:4px}
 @media(max-width:760px){.lrow{grid-template-columns:1fr}.lrow .cc{order:-1}}
