@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hassan Aziz — Product Designer</title>
+<meta name="description" content="Hassan Aziz, Senior Product Designer in Cairo. Digital services, systems and dashboards for ministries, authorities and companies across the MENA region.">
+<meta property="og:title" content="Hassan Aziz — Senior Product Designer">
+<meta property="og:description" content="Product design for government and companies across the MENA region.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#161618">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Kristi&display=swap" rel="stylesheet">
+<style>
+/* VOICE  confident, plain, bilingual; facts from the CV only
+   IDEA   bilingual civic signage meets a designer's signature: big condensed type, red markers, one hand-written mark
+   PICTURE B&W portrait that bends and splits into colour under the cursor (WebGL), signed name in the header
+   COLOUR and TYPE  paper #EDEEF1, ink #161618, slate #5B6074, signal red #FF3A3A; Bebas Neue for English display, IBM Plex Sans Arabic for Arabic display and all text
+   LAYOUT mirrored grid: switching language flips the whole page direction behind one red sign-wipe */
+:root{--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.16,1,.3,1);color-scheme:light dark;--bg:light-dark(#EDEEF1,#161618);--ink:light-dark(#161618,#E8E9EC);--mut:light-dark(#5B6074,#A2A6B4);--ln:light-dark(#A2A6B4,#3A3B40);--card:light-dark(#DFE1E6,#1E1E21);--red:#FF3A3A;--on-red:#fff;--pad:max(5vw,16px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.disp{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:.9;letter-spacing:.01em}
+[dir=rtl] .disp{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:700;line-height:1.2;letter-spacing:0}
+[data-lang=ar] [lang=en]:not(.keep),[data-lang=en] [lang=ar]:not(.keep){display:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1320px;margin-inline:auto;padding-inline:var(--pad)}
+h2.disp{font-size:clamp(44px,6vw,92px);margin:0 0 .35em;text-wrap:balance}
+.lead{font-size:clamp(18px,1.5vw,21px);color:var(--mut);max-width:62ch;margin:0}
+.hero .lead{font-size:clamp(15px,1.1vw,17px);line-height:1.7;max-width:58ch}
+*,*::before,*::after{border-radius:0!important}
+.round{border-radius:50%!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<style>
+/* micro interactions */
+.prog{position:absolute;inset-inline:0;bottom:-1px;height:2px;background:var(--red);transform-origin:left;transform:scaleX(0)}
+[dir=rtl] .prog{transform-origin:right}
+.nav a{position:relative}
+.nav a::after{content:"";position:absolute;inset-inline:0;bottom:4px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+[dir=rtl] .nav a::after{transform-origin:right}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+.btn{transition:background .25s,color .25s,border-color .25s,translate .3s var(--ease),scale .2s}
+.btn:active{scale:.96}
+.lang button{transition:background .3s var(--ease),color .3s}
+.facts li{transition:border-color .3s,translate .4s var(--spring)}
+.facts li:hover{border-color:var(--red);translate:0 -4px}
+.tl li::before{transition:background .3s,border-color .3s,scale .4s var(--spring)}
+.tl li:hover::before{background:var(--red);border-color:var(--red);scale:1.25}
+.chips li{transition:translate .35s var(--spring),background .25s,color .25s}
+.chips li:hover{translate:0 -3px;background:var(--ink);color:var(--bg)}
+.gal img{transition:scale .7s var(--ease)}
+.gal figure{overflow:hidden;border-radius:18px}
+.gal figure:hover img{scale:1.03}
+.copy{transition:background .25s,color .25s}
+.copy:hover{background:var(--on-red);color:var(--red)}
+[data-px],[data-pxx]{will-change:transform}
+.rise{opacity:0;translate:0 28px;transition:opacity .8s var(--ease),translate .8s var(--ease)}
+.rise.in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.rise{opacity:1;translate:none}}
+</style>
+</head>
+
+<body>
+<style>
+html.ld{overflow:hidden}
+#ld{position:fixed;inset:0;z-index:300;background:#161618;color:#EDEEF1;overflow:hidden;transition:translate 1s cubic-bezier(.77,0,.175,1)}
+#ld .fill{position:absolute;inset:0;background:#FF3A3A;transform-origin:50% 100%;scale:1 0;will-change:scale}
+#ld .fill::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px);background-size:26px 26px}
+#ld .nm{position:absolute;top:clamp(18px,3vw,36px);left:clamp(20px,4vw,56px);font:400 clamp(40px,4vw,56px)/.7 "Kristi","Brush Script MT",cursive}
+#ld .nm b{display:block;font-weight:400;margin-left:1.1em}
+#ld .num{position:absolute;right:clamp(16px,4vw,56px);bottom:clamp(6px,2vw,24px);font:400 clamp(120px,24vw,360px)/.78 "Bebas Neue",Impact,sans-serif;letter-spacing:.01em;font-variant-numeric:tabular-nums;direction:ltr}
+#ld .num small{font-size:.32em;vertical-align:top;margin-left:.06em}
+#ld.out{translate:0 -100%}
+</style>
+<div id="ld" aria-hidden="true"><div class="fill"></div><div class="nm">Hassan<b>Aziz</b></div><div class="num"><span>0</span><small>%</small></div></div>
+<script>
+(()=>{const d=document.documentElement,ld=document.getElementById('ld'),f=ld.querySelector('.fill'),n=ld.querySelector('.num span');d.classList.add('ld');
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,dur=rm?500:2000,t0=performance.now();let loaded=document.readyState==='complete',shown=0,done=false;
+ addEventListener('load',()=>loaded=true);setTimeout(()=>loaded=true,8000);
+ const fin=()=>{done=true;setTimeout(()=>{ld.classList.add('out');d.classList.remove('ld');window.__ldDone=true;dispatchEvent(new Event('loaderdone'));setTimeout(()=>ld.remove(),1100);},220);};
+ const tick=now=>{const t=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-t,3),cap=loaded?1:.9,target=Math.min(e,cap);shown+=(target-shown)*(target>=1?.25:.18);if(target>=1&&shown>.995)shown=1;
+  n.textContent=Math.round(shown*100);f.style.scale=`1 ${shown}`;if(shown>=1){if(!done)fin();}else requestAnimationFrame(tick);};
+ requestAnimationFrame(tick);})();
+</script>
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--ln) 50%,transparent)}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:72px;flex-wrap:wrap}
+.sig{position:relative;display:inline-block;color:var(--ink);text-decoration:none;line-height:0;padding:4px 0;direction:ltr;transition:rotate .5s var(--spring),color .3s}
+.sig svg{width:150px;height:70px;overflow:visible}
+.sig .t{font:400 42px "Kristi","Brush Script MT",cursive;fill:currentColor;stroke:currentColor;stroke-width:.7;stroke-linejoin:round}
+.sig .sw{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.sig .m{transform-box:fill-box;transform-origin:0 50%}
+.sig .nib{fill:var(--red);opacity:0}
+.sig.play .t{stroke-dasharray:240;animation:ink 1.15s var(--ease) both}
+.sig.play .t2{animation-delay:.95s}
+.sig.play .m1{animation:pen 1s cubic-bezier(.5,.1,.45,1) both}
+.sig.play .m2{animation:pen .8s .95s cubic-bezier(.5,.1,.45,1) both}
+.sig.play .sw{stroke-dasharray:150;animation:sw .75s 1.75s var(--ease) both}
+.sig.play .nib{animation:nib 2.5s linear both;offset-path:path("M4 26C30 20 60 30 100 22C112 20 120 26 132 24M40 52C60 46 80 56 104 50M14 64C40 58 74 54 120 49");offset-rotate:0deg}
+@keyframes ink{0%{stroke-dashoffset:240;fill-opacity:0}45%{fill-opacity:0}100%{stroke-dashoffset:0;fill-opacity:1}}
+@keyframes pen{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sw{from{stroke-dashoffset:150}to{stroke-dashoffset:0}}
+@keyframes nib{0%{opacity:0;offset-distance:0%}6%{opacity:1}94%{opacity:1}100%{opacity:0;offset-distance:100%}}
+.sig:hover{rotate:-4deg;color:var(--red)}
+.nav{display:flex;gap:6px 22px;flex-wrap:wrap;margin-inline-start:auto;font-size:15px}
+.nav a{text-decoration:none;color:var(--mut);padding:10px 0}
+.nav a:hover{color:var(--ink)}
+.tools{display:flex;align-items:center;gap:8px}
+.cvbtn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;background:var(--ink);color:var(--bg);text-decoration:none;font-size:14px;font-weight:600;transition:background .25s,color .25s}
+.cvbtn svg{width:16px;height:16px;transition:translate .35s var(--spring)}
+.cvbtn:hover{background:var(--red);color:#fff}.cvbtn:hover svg{translate:0 2px}
+.tbtn{all:unset;box-sizing:border-box;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border:1.5px solid var(--ink);font:600 12px/1 "IBM Plex Sans Arabic",sans-serif;transition:background .25s,color .25s,rotate .5s var(--spring)}
+.tbtn:hover{background:var(--ink);color:var(--bg)}
+.tbtn:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tbtn svg{width:16px;height:16px}
+#themeT:hover{rotate:25deg}
+:root[data-theme=dark] .ico-moon,:root:not([data-theme=dark]) .ico-sun{display:none}
+@media(max-width:760px){.nav{order:3;width:100%;margin:0;justify-content:space-between;font-size:14px}.tools{margin-inline-start:auto}.cvbtn span.t{display:none}.sig svg{width:128px;height:60px}.top .wrap{gap:12px}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="sig" id="sig" href="#top" aria-label="Hassan Aziz, home"><svg viewBox="0 0 150 70" aria-hidden="true"><defs><mask id="mk1" maskUnits="userSpaceOnUse" x="-10" y="-10" width="170" height="90"><rect class="m m1" x="-6" y="-6" width="150" height="46" fill="#fff"/></mask><mask id="mk2" maskUnits="userSpaceOnUse" x="-10" y="-10" width="170" height="90"><rect class="m m2" x="30" y="24" width="110" height="46" fill="#fff"/></mask></defs><text class="t t1" x="4" y="32" mask="url(#mk1)">Hassan</text><text class="t t2" x="40" y="58" mask="url(#mk2)">Aziz</text><path class="sw" d="M14 64C40 58 74 54 120 49M50 69c16-3 34-5 52-6"/><circle class="nib" r="2.2" cx="0" cy="0"/></svg></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work"><span lang="ar">الأعمال</span><span lang="en">Work</span></a>
+      <a href="#about"><span lang="ar">عنّي</span><span lang="en">About</span></a>
+      <a href="#experience"><span lang="ar">الخبرة</span><span lang="en">Experience</span></a>
+      <a href="#services"><span lang="ar">الخدمات</span><span lang="en">Services</span></a>
+      <a href="#contact"><span lang="ar">تواصل</span><span lang="en">Contact</span></a>
+    </nav>
+    <div class="tools">
+      <a class="cvbtn" id="cvbtn" href="cv/Hassan-Aziz-CV.pdf" download="Hassan-Aziz-CV.pdf" aria-label="Download CV (PDF)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="t"><span lang="ar">السيرة الذاتية</span><span lang="en">Download CV</span></span></a>
+      <button class="tbtn" id="langT" type="button" aria-label="Switch to English"><span lang="ar">EN</span><span lang="en">ع</span></button>
+      <button class="tbtn" id="themeT" type="button" aria-label="Switch theme"><svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    </div>
+  </div>
+<div class="prog" id="prog" aria-hidden="true"></div>
+</header>
+
+<style>
+.hero{padding-block:clamp(24px,3.5vw,48px) clamp(48px,6vw,88px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.hero h1{font-size:clamp(46px,6.4vw,108px);margin:clamp(8px,2vw,28px) 0 0}
+.hero h1 .pre{display:block;font-size:.52em;line-height:1;white-space:nowrap;margin-bottom:.12em}
+.rot{display:grid;color:var(--red);position:relative}
+.rot .w{grid-area:1/1;opacity:0;filter:blur(12px);translate:0 .55em;transition:opacity .6s var(--ease),filter .6s var(--ease),translate .7s var(--ease);text-wrap:balance}
+.rot .w.on{opacity:1;filter:blur(0);translate:0 0}
+.rot .w.out{opacity:0;filter:blur(12px);translate:0 -.55em}
+[dir=rtl] .hero h1{font-size:clamp(36px,4.4vw,70px)}
+.who{display:flex;flex-wrap:wrap;gap:8px 20px;margin:26px 0 16px;font-weight:600;font-size:18px}
+.who>span{color:var(--mut);font-weight:400}
+.facts{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 28px;padding:0;list-style:none}
+.facts li{border:1px solid var(--ln);border-radius:12px;padding:10px 16px;line-height:1.3}
+.facts b{display:block;font:400 38px/1 "Bebas Neue",sans-serif}
+.facts small{font-size:14px;color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:1px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--red);border-color:var(--red);color:var(--on-red)}
+.portrait{position:relative;margin:0}
+.portrait{perspective:1100px}
+.pimg{position:relative;overflow:hidden;background:#fff;transform-style:preserve-3d;transition:transform .7s var(--ease),box-shadow .7s var(--ease);will-change:transform}
+.pimg.tilt{transition:transform .12s linear,box-shadow .4s;box-shadow:0 40px 80px -30px rgba(0,0,0,.45)}
+.pin{position:relative;scale:1.12}
+.pin img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.05)}
+.pin canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
+.pimg.gl canvas{opacity:1}
+.pimg.gl img{visibility:hidden}
+.pimg .hint{position:absolute;inset-inline-end:14px;bottom:14px;background:var(--bg);color:var(--ink);font-size:13px;padding:5px 12px;border-radius:999px;opacity:0;translate:0 6px;transition:opacity .3s,translate .3s var(--ease)}
+.pimg.gl:hover .hint{opacity:1;translate:0 0}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.portrait{max-width:420px;order:-1;width:100%;margin-inline:auto}.pin img{aspect-ratio:1/1}}
+</style>
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1 class="disp"><span lang="ar"><span class="pre">تصميم يجعل</span><span class="rot" aria-live="off"><span class="w on">الدفع</span><span class="w">التمويل</span><span class="w">التعلّم</span><span class="w">الحصول على الرعاية</span><span class="w">الاستكشاف</span><span class="w">إيصال صوتك</span><span class="w">التواصل</span></span>سهلاً</span><span lang="en"><span class="pre">Design that makes</span><span class="rot" aria-live="off"><span class="w on">paying</span><span class="w">funding</span><span class="w">learning</span><span class="w">getting care</span><span class="w">exploring</span><span class="w">being heard</span><span class="w">communicating</span></span>effortless</span></h1>
+      <p class="who"><b><span lang="ar">حسن عزيز</span><span lang="en">Hassan Aziz</span></b><span><span lang="ar">مصمم منتجات أول، القاهرة</span><span lang="en">Senior Product Designer, Cairo</span></span></p>
+      <p class="lead"><span lang="ar">أنا حسن، مصمم منتجات أول في القاهرة. على مدار أكثر من 7 سنوات صمّمت خدمات رقمية لوزارات وهيئات وشركات في منطقة الشرق الأوسط وشمال أفريقيا، أبدأ من الناس الذين سيستخدمونها وأنتهي بشيء يستمتعون فعلاً باستخدامه.</span><span lang="en">I'm Hassan, a senior product designer in Cairo. For 7+ years I've designed digital services for ministries, authorities and companies across the MENA region, starting with the people who'll use them and ending with something they actually enjoy using.</span></p>
+      <ul class="facts">
+        <li><b>7+</b><small lang="ar">سنوات خبرة</small><small lang="en">years of experience</small></li>
+        <li><b>90+</b><small lang="ar">مشروعاً</small><small lang="en">projects</small></li>
+        <li><b>MENA</b><small lang="ar">الشرق الأوسط وشمال أفريقيا</small><small lang="en">region</small></li>
+      </ul>
+      <div class="cta">
+        <a class="pill" href="#work"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span lang="ar">شاهد الأعمال</span><span lang="en">See the work</span></a>
+        <a class="pill alt" href="#contact"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span lang="ar">تواصل معي</span><span lang="en">Get in touch</span></a>
+      </div>
+    </div>
+    <figure class="portrait">
+      <div class="pimg" id="pimg">
+        <div class="pin" data-px="-0.06"><img id="pphoto" src="img/hassan2.webp" width="900" height="1141" alt="Hassan Aziz" fetchpriority="high"></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+.mq{position:relative;direction:ltr;overflow:hidden;border-bottom:2px solid var(--ink);user-select:none}
+.mrow{overflow:hidden;white-space:nowrap}
+.mrow.dark{background:var(--ink);color:var(--bg)}
+.track{display:inline-flex;align-items:center;will-change:transform}
+.it{font:400 clamp(34px,4.4vw,64px)/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.01em;padding-block:14px 10px;transition:color .25s}
+.it span[lang=ar]{font:700 clamp(24px,3vw,42px)/1.6 "IBM Plex Sans Arabic",sans-serif;padding-block:0;direction:rtl;display:inline-block}
+.mrow:hover .it:hover{color:var(--red)}
+.sep{display:inline-grid;place-items:center;margin-inline:clamp(18px,2.4vw,36px);color:var(--red)}
+.sep svg{width:clamp(22px,2.4vw,34px);height:auto;transition:transform .6s var(--ease)}
+.mrow:hover .sep svg{transform:rotate(90deg)}
+.sep i{display:block;width:clamp(14px,1.4vw,20px);aspect-ratio:1;background:var(--red)}
+.mq-pause{position:absolute;inset-inline-end:max(2vw,10px);bottom:12px;width:36px;height:36px;display:grid;place-items:center;background:var(--bg);color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;cursor:pointer;transition:transform .3s var(--spring),background .2s}
+.mq-pause:hover{transform:scale(1.08)}
+.mq-pause:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.mq-pause .pl{display:none}.mq-pause[aria-pressed=true] .pl{display:block}.mq-pause[aria-pressed=true] .pa{display:none}
+</style>
+<section class="mq" aria-label="Services and clients">
+  <div class="mrow dark" data-dir="-1"><div class="track" id="mq1"></div></div>
+  <div class="mrow light" data-dir="1"><div class="track" id="mq2"></div></div>
+  <button class="mq-pause" id="mqp" type="button" aria-pressed="false" aria-label="Pause moving text">
+    <svg class="pa" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2v10M11 2v10" stroke="currentColor" stroke-width="2.4"/></svg>
+    <svg class="pl" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 2l9 5-9 5z" fill="currentColor"/></svg>
+  </button>
+</section>
+
+<style>
+.shots{padding-block:clamp(56px,8vw,112px) clamp(40px,6vw,88px);overflow:hidden}
+.shots-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,24rem);gap:16px 40px;align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+.shots-head h2{font-size:clamp(60px,9vw,150px);margin:0}
+[dir=rtl] .shots-head h2{font-size:clamp(44px,6vw,96px)}
+.shots-head .lead{text-align:end}
+.srow{direction:ltr;overflow:visible;width:112vw;margin:0 0 clamp(18px,2vw,28px) -6vw;rotate:-2.5deg;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.srow.drag{cursor:grabbing}
+.srow img{-webkit-user-drag:none;pointer-events:none}
+.shots{padding-block:clamp(64px,9vw,128px) clamp(56px,8vw,112px)}
+.strack{position:relative;display:flex;gap:clamp(14px,1.6vw,22px);width:max-content;will-change:transform}
+.shot{margin:0;flex:none;height:clamp(220px,26vw,380px);overflow:hidden;background:var(--card);position:relative;outline:1px solid color-mix(in srgb,var(--ln) 60%,transparent)}
+.shot img{height:100%;width:auto;display:block;transition:scale .8s var(--ease),filter .5s}
+.shot:hover img{scale:1.05}
+.shot figcaption{position:absolute;inset-inline-start:0;bottom:0;background:var(--bg);color:var(--ink);font-size:13px;padding:6px 12px;translate:0 100%;transition:translate .4s var(--ease)}
+.shot:hover figcaption{translate:0 0}
+@media(max-width:760px){.shots-head{grid-template-columns:1fr}.shots-head .lead{text-align:start}}
+</style>
+<section class="shots" id="shots" aria-labelledby="pt">
+  <div class="wrap shots-head">
+    <h2 class="disp" id="pt"><span lang="ar">لقطات العروض</span><span lang="en">Proposal shots</span></h2>
+    <p class="lead"><span lang="ar">شاشات من عروض فنية قدّمتها لتوضيح التوجه التصميمي، وليست من مشاريع منفّذة.</span><span lang="en">Concept screens from proposals, made to show a design direction. They are not from delivered projects.</span></p>
+  </div>
+  <div class="srow" data-sdir="-1"><div class="strack" id="srow1"></div></div>
+  <div class="srow" data-sdir="1"><div class="strack" id="srow2"></div></div>
+</section>
+
+<style>
+.sw{padding-block:clamp(56px,8vw,120px) clamp(40px,5vw,72px)}
+.sw-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:20px 48px;align-items:end}
+.sw-head h2{font-size:clamp(64px,11vw,184px);margin:0}
+[dir=rtl] .sw-head h2{font-size:clamp(48px,7vw,112px)}
+.sw-head h2 em,.svc2 h2 em{font-style:normal;color:var(--red);display:inline-block}
+.sw-head .lead{text-align:end;font-size:clamp(17px,1.4vw,20px)}
+.sw-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:clamp(28px,4vw,48px) 0 0;padding-bottom:22px;border-bottom:1px solid var(--ln)}
+.filters{display:flex;flex-wrap:wrap;gap:10px}
+.filters button{all:unset;cursor:pointer;min-height:44px;padding:0 18px;border:1px solid var(--ln);border-radius:4px;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:8px;transition:background .25s,color .25s,border-color .25s}
+.filters button:hover{border-color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--red)}
+.filters b{font-weight:500;opacity:.55;font-size:13px}
+.count{margin-inline-start:auto;color:var(--mut);font:400 22px/1 "Bebas Neue",sans-serif;letter-spacing:.04em;direction:ltr}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.2vw,32px);margin-top:clamp(24px,3vw,40px)}
+.card[hidden],.lrow[hidden]{display:none}
+.card.linked{cursor:pointer}
+.thumb{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--card)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .8s var(--ease)}
+.card:hover .thumb img{scale:1.05}
+.tag{position:absolute;inset-block-start:0;inset-inline-start:0;z-index:2;background:var(--bg);color:var(--ink);font-size:13px;font-weight:500;padding:7px 14px 7px 12px;display:flex;align-items:center;gap:8px}
+.tag::before{content:"";width:8px;height:8px;background:var(--ink);flex:none}
+.cover{position:absolute;inset:0;display:grid;place-items:center;padding:28px;background-size:24px 24px;transition:background-position 1.2s var(--ease)}
+.card:hover .cover{background-position:12px 12px}
+.cover.c-red{background-color:var(--red);color:#fff;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px)}
+.cover.c-ink{background-color:#161618;color:#E8E9EC;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px)}
+.cover.c-card{background-color:#DFE1E6;color:#161618;background-image:linear-gradient(rgba(22,22,24,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(22,22,24,.07) 1px,transparent 1px)}
+.cover strong{font:400 clamp(44px,5vw,84px)/.9 "Bebas Neue",Impact,sans-serif;text-align:center;letter-spacing:.01em}
+[dir=rtl] .cover strong{font:700 clamp(30px,3.2vw,52px)/1.2 "IBM Plex Sans Arabic",sans-serif}
+.cover small{position:absolute;inset-inline:24px;bottom:18px;display:flex;justify-content:space-between;gap:12px;font-size:12px;opacity:.8}
+.cbody{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding-top:18px}
+.cbody h3{margin:0;font-size:clamp(21px,1.8vw,27px);font-weight:600;line-height:1.25;transition:color .3s}
+.card:hover .cbody h3{color:var(--red)}
+.cbody p{margin:0;grid-column:1;color:var(--mut);font-size:15px}
+.go{grid-column:2;grid-row:1/span 2;width:56px;height:56px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;text-decoration:none;transition:background .3s,color .3s,border-color .3s,rotate .45s var(--spring)}
+.go svg{width:22px;height:22px}
+[dir=rtl] .go svg{transform:scaleX(-1)}
+.go:hover,.card:hover .go{background:var(--red);border-color:var(--red);color:#fff}
+.go:hover{rotate:-45deg}
+[dir=rtl] .go:hover{rotate:45deg}
+.go.off{border-style:dashed;opacity:.45;pointer-events:none}
+.card:hover .go.off{background:none;color:inherit;border-color:var(--ink)}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.sw-head{grid-template-columns:1fr}.sw-head .lead{text-align:start}}
+@media(max-width:620px){.cards{grid-template-columns:1fr}}
+
+.list{list-style:none;margin:clamp(48px,6vw,88px) 0 0;padding:0;border-top:1px solid var(--ln)}
+.lrow{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,15rem);gap:8px clamp(16px,2.5vw,40px);align-items:center;padding:clamp(14px,1.6vw,22px) 0;border-bottom:1px solid var(--ln);position:relative;transition:background .3s}
+.lrow:hover{background:color-mix(in srgb,var(--card) 70%,transparent)}
+.lrow .cc{color:var(--mut);font-size:15px}
+.lname{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+.lname h3{margin:0;font:400 clamp(40px,6.2vw,104px)/.95 "Bebas Neue",Impact,sans-serif;letter-spacing:.005em;transition:translate .45s var(--ease),color .3s}
+[dir=rtl] .lname h3{font:700 clamp(28px,3.8vw,60px)/1.3 "IBM Plex Sans Arabic",sans-serif}
+.lrow:hover .lname h3{translate:12px 0;color:var(--red)}
+[dir=rtl] .lrow:hover .lname h3{translate:-12px 0}
+.lname .box{border:1.5px solid var(--ink);padding:5px 12px;font-size:13px;font-weight:500;white-space:nowrap}
+.lmeta{color:var(--mut);font-size:15px;line-height:1.5}
+.lrow.linked{cursor:pointer}
+.lgo{display:inline-block;margin-top:4px;font-size:13px;color:var(--ink);text-decoration:none;border-bottom:1px solid currentColor;transition:color .3s}
+.lrow.linked:hover .lgo{color:var(--red)}
+.lmeta i{font-style:normal;display:block;font-size:13px;color:var(--ink);opacity:.6;margin-top:4px}
+@media(max-width:760px){.lrow{grid-template-columns:1fr}.lrow .cc{order:-1}}
+.nda{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;margin-top:clamp(28px,3vw,44px);padding:clamp(22px,2.6vw,36px);background:var(--ink);color:var(--bg);position:relative}
+.nda::before{content:"";position:absolute;inset-block-start:0;inset-inline-start:0;width:14px;height:14px;background:var(--red)}
+.nda p{margin:0;font-size:clamp(19px,1.8vw,26px);font-weight:500;line-height:1.45;max-width:46ch}
+.nda-btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 24px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;white-space:nowrap;transition:background .25s,color .25s,translate .3s var(--ease)}
+.nda-btn svg{width:20px;height:20px}
+.nda-btn:hover{background:var(--bg);color:var(--ink)}
+@media(max-width:760px){.nda{grid-template-columns:1fr}}
+</style>
+<section class="sw" id="work" aria-labelledby="wt">
+  <div class="wrap">
+    <div class="sw-head">
+      <h2 class="disp" id="wt"><span lang="ar">من <em>أعمالي</em></span><span lang="en">My <em>work</em></span></h2>
+      <p class="lead"><span lang="ar">مواقع وأنظمة وتطبيقات لجهات حكومية وشركات. المشاريع التي لم تُنشر صورها بعد تظهر بغلاف مؤقت حتى تجهز دراسة الحالة.</span><span lang="en">Websites, systems and apps for government bodies and companies. Projects without published visuals show a placeholder cover until their case study is ready.</span></p>
+    </div>
+    <div class="sw-bar">
+      <div class="filters" role="group" aria-label="Filter projects" id="filters"></div>
+      <span class="count" id="count" aria-live="polite"></span>
+    </div>
+    <div class="cards" id="cards"></div>
+    <ul class="list" id="list"></ul>
+    <div class="nda">
+      <p><span lang="ar">هناك أعمال أكثر بكثير من هذه، لكنها سرّية. يسعدني أن أعرضها عليك عندما نتحدث.</span><span lang="en">There's a lot more work than this, under NDA. I'm happy to walk you through it when we talk.</span></p>
+      <a class="nda-btn" href="https://www.linkedin.com/in/hassan-aziz-90416415b/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zm6.5 0h3.8v1.5h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1v5.46h-4v-4.84c0-1.16-.02-2.64-1.61-2.64-1.61 0-1.86 1.26-1.86 2.56v4.92h-4z"/></svg><span lang="ar">تواصل معي على LinkedIn</span><span lang="en">Contact me on LinkedIn</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{background:var(--card);padding-block:clamp(56px,8vw,120px)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,60px);align-items:start}
+.about-pic{margin:0;position:relative;background:#fff;overflow:hidden}
+.about-pic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.05);transition:scale .9s var(--ease)}
+.about-pic:hover img{scale:1.04}
+.about-pic::after{content:"";position:absolute;inset-block-end:0;inset-inline-end:0;width:18px;height:18px;background:var(--red)}
+@media(max-width:1020px){.about .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.about .wrap>div:last-child{grid-column:1/-1}}
+.about h3{font-size:17px;margin:0 0 10px}
+.about dl{margin:0 0 30px}
+.about dt{font-weight:600}
+.about dd{margin:0 0 14px;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{background:var(--bg);border-radius:8px;padding:6px 12px;font-size:15px}
+@media(max-width:640px){.about .wrap{grid-template-columns:1fr}.about-pic{max-width:360px}}
+</style>
+<section class="about" id="about" aria-labelledby="at">
+  <div class="wrap">
+    <figure class="about-pic"><img src="img/hassan.webp" width="1100" height="1100" alt="Hassan Aziz" loading="lazy"></figure>
+    <div>
+      <h2 class="disp" id="at"><span lang="ar">عنّي</span><span lang="en">About</span></h2>
+      <p class="lead"><span lang="ar">بدأت مصمم جرافيك في 2019، ثم انتقلت إلى تصميم الواجهات وتجربة المستخدم، ثم أصبحت مصمم منتجات أول. اليوم أعمل مع فرق متعددة التخصصات على منتجات رقمية للقطاع الحكومي والشركات في منطقة الشرق الأوسط وشمال أفريقيا.</span><span lang="en">I started as a graphic designer in 2019, moved into UI/UX, then became a senior product designer. Today I work with cross-functional teams on digital products for government and companies across the MENA region.</span></p>
+    </div>
+    <div>
+      <h3><span lang="ar">التعليم</span><span lang="en">Education</span></h3>
+      <dl>
+        <dt><span lang="ar">بكالوريوس نظم المعلومات وعلوم الحاسب</span><span lang="en">Bachelor's in Computer and Information Systems</span></dt>
+        <dd><span lang="ar">كلية الحاسبات والمعلومات، 2019 – 2023</span><span lang="en">Faculty of Computer and Information Systems, 2019 – 2023</span></dd>
+        <dt>Interaction Design Foundation</dt>
+        <dd><span lang="ar">دراسة تصميم التفاعل</span><span lang="en">Interaction design courses</span></dd>
+      </dl>
+      <h3><span lang="ar">المهارات</span><span lang="en">Skills</span></h3>
+      <ul class="chips" id="skills"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.exp{padding-block:clamp(56px,8vw,120px)}
+.tl{list-style:none;margin:36px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;inset-block:8px;inset-inline-start:7px;width:2px;background:var(--ln)}
+.tl li{position:relative;display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 28px;padding:0 0 30px;padding-inline-start:40px}
+.tl li::before{content:"";position:absolute;inset-inline-start:0;top:8px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.tl li.now::before{background:var(--red);border-color:var(--red)}
+.tl time{font-weight:600;font-size:15px;color:var(--mut);direction:ltr;unicode-bidi:isolate}
+.tl h3{margin:0;font-size:20px;line-height:1.35}
+.tl p{margin:2px 0 0;color:var(--mut);font-size:15px}
+@media(max-width:640px){.tl li{grid-template-columns:1fr}}
+</style>
+<section class="exp" id="experience" aria-labelledby="et">
+  <div class="wrap">
+    <h2 class="disp" id="et"><span lang="ar">الخبرة</span><span lang="en">Experience</span></h2>
+    <ol class="tl">
+      <li class="now"><time>2022 – <span lang="ar">الآن</span><span lang="en">present</span></time><div><h3>TAM</h3><p><span lang="ar">مصمم منتجات أول، الرياض، السعودية</span><span lang="en">Senior Product Designer, Riyadh, Saudi Arabia</span></p></div></li>
+      <li><time>03/2024</time><div><h3>Madarek Academy</h3><p><span lang="ar">مدرّب تصميم منتجات، المنصورة، مصر</span><span lang="en">Product Design Instructor, Mansoura, Egypt</span></p></div></li>
+      <li><time>04/2022 – 12/2022</time><div><h3>AppsLink Consulting</h3><p><span lang="ar">مصمم منتجات أول بدوام جزئي (تعهيد)، دبي، الإمارات</span><span lang="en">Senior Product Designer, part time (outsourcing), Dubai, UAE</span></p></div></li>
+      <li><time>04/2022 – 12/2022</time><div><h3>innovaDigits</h3><p><span lang="ar">مصمم منتجات أول، مدينة 6 أكتوبر، الجيزة، مصر</span><span lang="en">Senior Product Designer, 6th of October City, Giza, Egypt</span></p></div></li>
+      <li><time>04/2021 – 04/2022</time><div><h3>LinesDev</h3><p><span lang="ar">مصمم UI/UX، المنصورة، مصر</span><span lang="en">UI/UX Designer, Mansoura, Egypt</span></p></div></li>
+      <li><time>02/2019 – 03/2021</time><div><h3>LinesDev</h3><p><span lang="ar">مصمم جرافيك، المنصورة، مصر</span><span lang="en">Graphic Designer, Mansoura, Egypt</span></p></div></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.svc2{background:#161618;color:#E8E9EC;padding-block:clamp(64px,9vw,140px)}
+.svc2 .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(32px,5vw,80px);align-items:start}
+.svc-side{position:sticky;top:110px}
+.svc2 h2{font-size:clamp(72px,10vw,168px);line-height:.86;margin:0 0 .3em}
+[dir=rtl] .svc2 h2{font-size:clamp(52px,6.4vw,104px);line-height:1.15}
+.svc2 h2 em{display:block}
+.svc-side p{color:#A2A6B4;font-size:clamp(17px,1.4vw,20px);margin:0 0 30px;max-width:30ch}
+.pill{--b:46px;--p:7px;position:relative;display:inline-flex;align-items:center;min-height:calc(var(--b) + var(--p)*2);background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding-block:0;padding-inline:calc(var(--b) + var(--p) + 18px) 26px;transition:padding .55s var(--ease),scale .2s}
+.pill i{position:absolute;top:var(--p);inset-inline-start:var(--p);width:var(--b);height:var(--b);background:#fff;color:#161618;display:grid;place-items:center;transition:inset-inline-start .55s var(--ease)}
+[dir=rtl] .pill i svg{transform:scaleX(-1)}
+.pill:hover{padding-inline:26px calc(var(--b) + var(--p) + 18px)}
+.pill:hover i{inset-inline-start:calc(100% - var(--b) - var(--p))}
+.pill:active{scale:.97}
+.pill.alt{background:var(--ink);color:var(--bg)}
+.pill.alt i{background:var(--bg);color:var(--ink)}
+.cta .pill{--b:50px;--p:8px;font-size:17px}
+.acc{border-top:1px solid #3A3B40}
+.acc-item{border-bottom:1px solid #3A3B40}
+.acc-btn{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(18px,2vw,28px) 0}
+.acc-item.static .acc-btn{cursor:default}
+.acc-item.static .acc-btn:hover h3{translate:0 0}
+.acc-btn:focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.acc-btn h3{margin:0;font:400 clamp(40px,5.4vw,88px)/.95 "Bebas Neue",Impact,sans-serif;letter-spacing:.005em;transition:color .3s,translate .45s var(--ease)}
+[dir=rtl] .acc-btn h3{font:700 clamp(28px,3.4vw,52px)/1.3 "IBM Plex Sans Arabic",sans-serif}
+.acc-btn:hover h3{translate:10px 0}[dir=rtl] .acc-btn:hover h3{translate:-10px 0}
+.pm{flex:none;width:58px;height:58px;border-radius:50%;border:1.5px solid #E8E9EC;display:grid;place-items:center;position:relative;transition:background .3s,border-color .3s,rotate .45s var(--spring)}
+.pm::before,.pm::after{content:"";position:absolute;width:20px;height:2px;background:currentColor;transition:rotate .35s var(--ease)}
+.pm::after{rotate:90deg}
+.acc-btn[aria-expanded=true] .pm{background:var(--red);border-color:var(--red);color:#fff}
+.acc-btn[aria-expanded=true] .pm::after{rotate:0deg}
+.acc-btn:hover .pm{rotate:90deg}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ease)}
+.acc-item.open .acc-panel{grid-template-rows:1fr}
+.acc-in{overflow:hidden}
+.acc-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;padding:0 0 clamp(24px,3vw,40px);opacity:0;translate:0 14px;transition:opacity .4s .1s,translate .5s .1s var(--ease)}
+.acc-item.open .acc-grid{opacity:1;translate:0 0}
+.acc-grid p{margin:0 0 20px;color:#C4C7D1;font-size:clamp(17px,1.3vw,19px);max-width:52ch}
+.dchips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 22px;padding:0}
+.dchips li{border:1px solid #4A4C53;padding:7px 12px;font-size:14px;transition:border-color .25s,color .25s}
+.dchips li:hover{border-color:var(--red);color:#fff}
+.ev2{font-size:14px;color:#A2A6B4;margin:0}
+.ev2 b{color:#E8E9EC;font-weight:500}
+.acc-pic{position:relative;aspect-ratio:4/3;overflow:hidden;background:#1E1E21}
+.acc-pic img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .8s var(--ease)}
+.acc-item.open .acc-pic img{scale:1.03}
+.acc-pic img[src*="shots/"]{object-position:50% 0}
+.acc-pic .tag{background:#E8E9EC;color:#161618}
+.acc-pic .tag::before{background:#161618}
+@media(max-width:980px){.svc2 .wrap{grid-template-columns:1fr}.svc-side{position:static}.acc-grid{grid-template-columns:1fr}}
+</style>
+<section class="svc2" id="services" aria-labelledby="st">
+  <div class="wrap">
+    <div class="svc-side">
+      <h2 class="disp" id="st"><span lang="ar">ماذا <em>أقدّم</em></span><span lang="en">What <em>I do</em></span></h2>
+      <p><span lang="ar">تصميم منتجات للجهات الحكومية والشركات، من أول جلسة بحث حتى آخر عرض تقديمي.</span><span lang="en">Product design for government and companies, from the first research session to the final presentation.</span></p>
+      <a class="pill" href="#contact"><i><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span lang="ar">تواصل معي</span><span lang="en">Get in touch</span></a>
+    </div>
+    <div class="acc" id="acc"></div>
+  </div>
+</section>
+
+
+
+<style>
+.contact{background:var(--red);color:var(--on-red);padding-block:clamp(56px,8vw,120px)}
+.contact h2{font-size:clamp(52px,8vw,128px)}
+.clist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:30px;border-top:2px solid var(--on-red)}
+.clist div{padding:20px 0}
+.clist dt{font-size:14px;opacity:.85}
+.clist dd{margin:4px 0 0;font-size:clamp(17px,1.6vw,22px);font-weight:600;overflow-wrap:anywhere}
+.clist a{text-decoration-thickness:1px;text-underline-offset:5px}
+.copy{all:unset;cursor:pointer;margin-top:8px;font-size:14px;border:1px solid var(--on-red);border-radius:999px;padding:6px 14px;min-height:32px}
+.copy:focus-visible{outline:3px solid var(--on-red)}
+footer{background:var(--ink);color:var(--bg);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:22px}
+@media(max-width:760px){.clist{grid-template-columns:1fr}}
+</style>
+<section class="contact" id="contact" aria-labelledby="ct">
+  <div class="wrap">
+    <h2 class="disp" id="ct"><span lang="ar">لنعمل معاً</span><span lang="en">Let's work together</span></h2>
+    <p class="lead" style="color:inherit;opacity:.92"><span lang="ar">مشروع حكومي، منتج جديد، أو عرض تقديمي مهم؟ راسلني.</span><span lang="en">A government project, a new product or an important presentation? Write to me.</span></p>
+    <dl class="clist">
+      <div><dt><span lang="ar">البريد</span><span lang="en">Email</span></dt><dd><a href="mailto:hassanaziz050@gmail.com" dir="ltr">hassanaziz050@gmail.com</a></dd><button class="copy" type="button" data-copy="hassanaziz050@gmail.com"><span lang="ar">نسخ البريد</span><span lang="en">Copy email</span></button></div>
+      <div><dt><span lang="ar">الهاتف</span><span lang="en">Phone</span></dt><dd><a href="tel:+201095304610" dir="ltr">+20 109 530 4610</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/hassan-aziz-90416415b/" dir="ltr">hassan-aziz</a></dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+<div class="cvm" id="cvm" role="dialog" aria-modal="true" aria-label="CV" hidden><div class="cvm-bar"><b><span lang="ar">السيرة الذاتية</span><span lang="en">CV</span></b><a class="cvm-dl" href="cv/Hassan-Aziz-CV.pdf" download="Hassan-Aziz-CV.pdf"><span lang="ar">تنزيل PDF</span><span lang="en">Download PDF</span></a><button type="button" class="cvm-x" id="cvmX" aria-label="Close">×</button></div><div class="cvm-in"><img src="cv/cv-preview.webp" alt="Hassan Aziz CV" width="909" height="1287"></div></div>
+<style>
+.cvm{position:fixed;inset:0;z-index:250;background:rgba(10,10,12,.82);backdrop-filter:blur(6px);display:grid;grid-template-rows:auto 1fr;padding:clamp(12px,3vw,32px);gap:14px}
+.cvm[hidden]{display:none}
+.cvm-bar{display:flex;align-items:center;gap:12px;max-width:760px;width:100%;margin:0 auto;color:#EDEEF1}
+.cvm-bar b{margin-inline-end:auto;font-weight:600}
+.cvm-dl{background:#FF3A3A;color:#fff;text-decoration:none;padding:10px 16px;font-weight:600;font-size:14px}
+.cvm-x{all:unset;cursor:pointer;width:42px;height:42px;display:grid;place-items:center;border:1.5px solid #EDEEF1;font-size:24px;line-height:1}
+.cvm-in{overflow:auto;max-width:760px;width:100%;margin:0 auto}
+.cvm-in img{display:block;width:100%;height:auto;background:#fff}
+</style>
+<footer><div class="wrap"><span><span lang="ar">© حسن عزيز</span><span lang="en">© Hassan Aziz</span> <span id="yr"></span></span></div></footer>
+<style>
+.cur,.cur-dot{position:fixed;top:0;left:0;z-index:150;pointer-events:none;opacity:0;color:#fff;mix-blend-mode:difference}
+html.has-cur .cur,html.has-cur .cur-dot{opacity:1}
+html.has-cur,html.has-cur a,html.has-cur button{cursor:none}
+.cur{width:38px;height:38px;margin:-19px 0 0 -19px}
+.cur .ring{position:absolute;inset:0;border:1px solid currentColor;transition:transform .45s var(--ease),background-color .35s var(--ease)}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:currentColor;transition:opacity .2s,transform .25s var(--ease)}
+.cur.hot .ring{transform:scale(1.7)}
+.cur.big .ring{transform:scale(2.6);background:currentColor}
+html.has-cur .cur-dot.hide{opacity:0}
+</style>
+<style>
+.peek{position:fixed;top:0;left:0;z-index:140;width:clamp(240px,22vw,320px);aspect-ratio:4/3;pointer-events:none;opacity:0;scale:.8;transition:opacity .3s var(--ease),scale .45s var(--spring)}
+.peek.on{opacity:1;scale:1}
+.peek .in{position:absolute;inset:0;translate:-50% -50%}
+.pk{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;padding:22px;text-align:center;background-size:22px 22px;box-shadow:0 26px 50px -22px rgba(0,0,0,.5);transition:rotate .5s var(--spring),translate .5s var(--spring)}
+.pk.c-red{background-color:#FF3A3A;color:#fff;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px)}
+.pk.c-ink{background-color:#161618;color:#E8E9EC;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px)}
+.pk.c-card{background-color:#DFE1E6;color:#161618;background-image:linear-gradient(rgba(22,22,24,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(22,22,24,.08) 1px,transparent 1px)}
+.pk3{rotate:-10deg;translate:-26px 14px}
+.pk2{rotate:6deg;translate:18px -8px}
+.pk1{rotate:-2deg}
+.pk.has-img{background:#161618 center/cover no-repeat}
+.pk.has-img>*{display:none}
+.peek.flip .pk3{rotate:-14deg;translate:-34px 18px}.peek.flip .pk2{rotate:10deg;translate:26px -12px}
+.pk1 strong{font:400 clamp(36px,3.4vw,52px)/.92 "Bebas Neue",Impact,sans-serif}
+[dir=rtl] .pk1 strong{font:700 clamp(24px,2.2vw,32px)/1.3 "IBM Plex Sans Arabic",sans-serif}
+.pk1 small{font-size:13px;opacity:.85}
+@media (pointer:coarse){.peek{display:none}}
+</style>
+<div class="peek" id="peek" aria-hidden="true"><div class="in" id="peekIn"><div class="pk pk3"></div><div class="pk pk2"></div><div class="pk pk1"><strong></strong><small></small></div></div></div>
+<div class="cur" id="cur" aria-hidden="true"><span class="ring round"></span></div><div class="cur-dot round" id="curDot" aria-hidden="true"></div>
+
+<style>
+.wipe{position:fixed;inset:0;z-index:99;background:var(--red);pointer-events:none;transform:scaleX(0);transform-origin:left}
+.wipe.go{animation:wipe .7s cubic-bezier(.77,0,.175,1) forwards}
+.wipe.rev{transform-origin:right}
+@keyframes wipe{0%{transform:scaleX(0)}45%,55%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+</style>
+<div class="wipe" id="wipe" aria-hidden="true"></div>
+
+<script>
+{
+const bi=(a,e)=>`<span lang="ar">${a}</span><span lang="en">${e}</span>`;
+const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SOON=['الصور قريباً','Visuals coming soon'];
+
+/* selected work: cards with visuals or placeholder covers, then the list */
+const W=[
+ {t:'sys',img:'img/dalilah.webp',pos:'100% 50%',tag:['لوحة تحكم','Dashboard'],ar:'دليلة - Visit Saudi',en:'Dalilah - Visit Saudi',sub:['الهيئة السعودية للسياحة، السعودية','Saudi Tourism Authority, Saudi Arabia'],url:'https://www.figma.com/design/CH9sPxaYZ29h9eNDVgGcYA/Dalilah-%7C-Admin-Panel?node-id=1-76272',lbl:['ملف التصميم على Figma','Design file on Figma']},
+ {t:'web',img:'img/daman-laptop-desk.webp',tag:['موقع حكومي، DGA','Government website, DGA'],ar:'ضمان',en:'Daman',sub:['مجلس الضمان الصحي، السعودية','Council of Health Insurance, Saudi Arabia'],url:'https://www.figma.com/design/s7gExl3ujeUIWROA3ydzJm/CHI---DGA--Portfolio-?node-id=1-140177',lbl:['ملف التصميم على Figma','Design file on Figma']},
+ {t:'web',img:'img/libya-museum-cover.webp',tag:['موقع','Website'],ar:'المتحف الوطني الليبي',en:'Libya National Museum',sub:['وزارة السياحة، ليبيا','Ministry of Tourism, Libya'],url:'https://www.figma.com/design/LeGVRBt72vR1fSUVRe7pzy/libya-National-Museum--Portfolio-?node-id=0-1',lbl:['ملف التصميم على Figma','Design file on Figma']},
+ {t:'sys',img:'img/fundbase.webp',tag:['نظام إدارة التمويل','Funding management system'],ar:'FundBase',en:'FundBase',sub:['TAM، السعودية','TAM, Saudi Arabia'],url:'https://www.figma.com/design/kcJbEJlVn7JhOdPlGC3hZU/TAM-FundBase---Showcasing?node-id=0-1',lbl:['ملف التصميم على Figma','Design file on Figma']},
+ {t:'sys',img:'img/green-riyadh-mockup.webp',pos:'60% 50%',tag:['منصة تعليم','LMS'],ar:'الرياض الخضراء',en:'Green Riyadh',sub:['برنامج الرياض الخضراء، السعودية','Green Riyadh programme, Saudi Arabia'],url:'https://www.figma.com/design/6fTT4XbMCOXalibjY4iMtX/Green-Riyadh-LMS?node-id=1309-690',lbl:['ملف التصميم على Figma','Design file on Figma']},
+ {t:'web',img:'img/mashoura.webp',tag:['موقع','Website'],ar:'مشورة للاستبيانات',en:'Mashoura Surveys',sub:['الإمارات','UAE'],url:'https://www.behance.net/gallery/239257889/Mashoura-Surveys',lbl:['المشروع على Behance','Project on Behance']}
+];
+const LST=[
+ {t:'sys',cc:['السعودية','KSA'],ar:'هيئة فنون العمارة والتصميم',en:'Architecture and Design Commission',box:['نظام إدارة التمويل','FMS'],m:['وزارة الثقافة، السعودية','Ministry of Culture, Saudi Arabia'],img:'img/adc.webp',url:'https://www.figma.com/design/ik9xVRrnDHcctw91imw98c/ADC---FMS-%7C-Showcasing?node-id=300-62709'},
+ {t:'app',cc:['الإمارات','UAE'],ar:'HCM7',en:'HCM7',box:['موارد بشرية','HR app'],m:['تطبيق جوال وويب','Mobile app and web'],img:'img/hcm7.webp',fit:'contain',url:'https://www.instagram.com/p/Cg9V8_kMlxD/',lbl:['شاهد الفيديو الترويجي','See the promo video']}
+];
+const ALL=[...W,...LST];
+const F=[['all','الكل','All'],['web','المواقع','Websites'],['sys','الأنظمة ولوحات التحكم','Systems and dashboards'],['app','التطبيقات','Apps']];
+const cards=document.getElementById('cards'),list=document.getElementById('list'),fl=document.getElementById('filters'),count=document.getElementById('count');
+cards.innerHTML=W.map(p=>{
+  const thumb=p.img?`<img src="${p.img}" alt="${p.en}" loading="lazy" width="800" height="600"${p.pos?` style="object-position:${p.pos}"`:''}>`:`<div class="cover ${p.cover}"><strong>${bi(p.ar,p.en)}</strong><small><span>${bi(SOON[0],SOON[1])}</span><span>${bi(p.sub[0],p.sub[1])}</span></small></div>`;
+  const go=p.url?`<a class="go" href="${p.url}" target="_blank" rel="noopener" aria-label="${p.lbl[1]}: ${p.en}">${arrow}</a>`:`<span class="go off" aria-hidden="true">${arrow}</span>`;
+  return `<article class="card${p.url?' linked':''}" data-t="${p.t}"><div class="thumb"><span class="tag">${bi(p.tag[0],p.tag[1])}</span>${thumb}</div><div class="cbody"><h3>${bi(p.ar,p.en)}</h3><p>${bi(p.sub[0],p.sub[1])}</p>${go}</div></article>`;
+}).join('');
+cards.addEventListener('click',e=>{const c=e.target.closest('.card.linked');if(!c||e.target.closest('a'))return;const g=c.querySelector('a.go');if(g)g.click();});
+list.innerHTML=LST.map((p,i)=>`<li class="lrow${p.url?' linked':''}" data-i="${i}" data-t="${p.t}"><span class="cc">${bi(p.cc[0]||'—',p.cc[1]||'—')}</span><div class="lname"><h3>${bi(p.ar,p.en)}</h3><span class="box">${bi(p.box[0],p.box[1])}</span></div><div class="lmeta">${bi(p.m[0],p.m[1])}${p.url?`<a class="lgo" href="${p.url}" target="_blank" rel="noopener">${p.lbl?bi(p.lbl[0],p.lbl[1]):bi('ملف التصميم على Figma','Design file on Figma')} ↗</a>`:`<i>${bi('دراسة الحالة قريباً','Case study coming soon')}</i>`}</div></li>`).join('');
+list.addEventListener('click',e=>{const r=e.target.closest('.lrow.linked');if(!r||e.target.closest('a'))return;r.querySelector('a.lgo').click();});
+fl.innerHTML=F.map((f,i)=>`<button type="button" data-f="${f[0]}" aria-pressed="${i===0}">${bi(f[1],f[2])}<b>${f[0]==='all'?ALL.length:ALL.filter(p=>p.t===f[0]).length}</b></button>`).join('');
+const setCount=()=>{const n=[...document.querySelectorAll('.card,.lrow')].filter(e=>!e.hidden).length;count.textContent=`${n} / ${ALL.length}`;};
+setCount();
+fl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fl.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;document.querySelectorAll('.card,.lrow').forEach(el=>el.hidden=!(f==='all'||el.dataset.t===f));setCount();});
+
+/* signature: written by hand on load, then again every 15 seconds */
+(()=>{const sg=document.getElementById('sig');if(!sg||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const write=()=>{if(document.hidden)return;sg.classList.remove('play');void sg.getBoundingClientRect();sg.classList.add('play');};
+ const go=()=>{write();setInterval(write,15000);};
+ const ldr=new Promise(r=>window.__ldDone?r():addEventListener('loaderdone',r,{once:true}));Promise.all([ldr,document.fonts?document.fonts.ready:0]).then(()=>setTimeout(go,450));})();
+/* CV: a normal download on the live site; inside the Claude viewer it goes through the viewer's save prompt; anywhere else embedded, a readable copy opens */
+(()=>{const b=document.getElementById('cvbtn'),m=document.getElementById('cvm'),x=document.getElementById('cvmX');if(!b||!m)return;
+ let inFrame=false;try{inFrame=window.self!==window.top}catch(e){inFrame=true}
+ const hasClaude=!!(window.claude&&typeof window.claude.use==='function');let dl=null,blob=null;
+ if(hasClaude){window.claude.use('downloads').then(n=>dl=n).catch(()=>{});fetch(b.getAttribute('href')).then(r=>r.ok?r.blob():null).then(v=>blob=v).catch(()=>{});}
+ const open=()=>{m.hidden=false;document.documentElement.style.overflow='hidden';x.focus();};
+ const close=()=>{m.hidden=true;document.documentElement.style.overflow='';};
+ const get=e=>{if(!inFrame)return;e.preventDefault();
+  if(dl&&blob){dl.save({filename:'Hassan-Aziz-CV.pdf',data:blob}).catch(err=>{if(!err||err.code!=='declined')open();});}else open();};
+ b.addEventListener('click',get);m.querySelector('.cvm-dl').addEventListener('click',e=>{if(!inFrame)return;e.preventDefault();if(dl&&blob)dl.save({filename:'Hassan-Aziz-CV.pdf',data:blob}).catch(()=>{});});
+ x.addEventListener('click',close);m.addEventListener('click',e=>{if(e.target===m)close();});addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden)close();});})();
+/* services accordion */
+const SV=[
+ {ar:'تصميم المنتجات',en:'Product design',d:['من البحث وتحليل المشكلة إلى رحلات المستخدم والواجهات واختبار الاستخدام والتسليم للمطورين، مع فرق متعددة التخصصات.','From research and problem framing to user flows, interfaces, usability testing and developer handoff, working with cross-functional teams.'],c:[['البحث','Research'],['رحلات المستخدم','User flows'],['النماذج الأولية','Wireframes and prototypes'],['تصميم الواجهات','UI design'],['اختبار الاستخدام','Usability testing'],['التسليم للمطورين','Developer handoff']],ev:['ضمان، المتحف الوطني الليبي، هيئة فنون العمارة والتصميم','Daman, Libya National Museum, Architecture and Design Commission'],img:'img/libya-museum.webp',tag:['المتحف الوطني الليبي','Libya National Museum']},
+ {ar:'مواقع حكومية وفق DGA',en:'Government websites (DGA)',d:['مواقع وبوابات حكومية ثنائية اللغة، تعمل من اليمين لليسار ومن اليسار لليمين، وتتبع معايير هيئة الحكومة الرقمية.','Bilingual government websites and portals that work right-to-left and left-to-right and follow Digital Government Authority standards.'],c:[['معايير DGA','DGA standards'],['عربي وإنجليزي','Arabic and English'],['دليل الخدمات الإلكترونية','E-services catalogue'],['نظام تصميم','Design system']],ev:['ضمان','Daman'],img:'img/daman-laptop.webp',tag:['ضمان','Daman']},
+ {ar:'أنظمة إدارة التمويل',en:'Funding management systems (FMS)',d:['أنظمة تدير برامج التمويل من التقديم حتى الموافقة والصرف، حيث تتعدد الأدوار والصلاحيات ومسارات الموافقة.','Systems that run funding programmes from application to approval and disbursement, where many roles, permissions and approval paths meet.'],c:[['الأدوار والصلاحيات','Roles and permissions'],['مسارات العمل','Workflows'],['لوحات التحكم','Dashboards'],['النماذج','Forms']],ev:['FundBase، هيئة فنون العمارة والتصميم','FundBase, Architecture and Design Commission'],img:'img/adc.webp',tag:['هيئة فنون العمارة والتصميم','Architecture and Design Commission']},
+ {ar:'العروض التقديمية',en:'Presentations',d:['عروض للعطاءات وأصحاب القرار، وعروض لشرح المنتجات، مصمّمة كقصة واحدة واضحة بالعربي أو الإنجليزي.','Decks for proposals and decision makers, and product walkthroughs, designed as one clear story in Arabic or English.'],c:[['عروض العطاءات','Proposal decks'],['شرح المنتجات','Product walkthroughs'],['عروض الإدارة العليا','Executive presentations'],['عربي أو إنجليزي','Arabic or English']],ev:null,img:'img/mashoura.webp',tag:['مشورة للاستبيانات','Mashoura Surveys']},
+ {ar:'هندسة التصميم والذكاء الاصطناعي',en:'Design engineering and vibe designing',d:['أحوّل التصميم إلى نماذج تعمل فعلاً بالكود وأدوات الذكاء الاصطناعي، لاختبار الفكرة قبل أن تصل إلى فريق التطوير.','I turn designs into working, coded prototypes with AI tools, so an idea can be tested before it reaches the development team.'],c:[['نماذج تعمل بالكود','Coded prototypes'],['من التصميم إلى الكود','Design to code'],['أدوات الذكاء الاصطناعي','AI tools']],ev:['هذا الموقع نفسه','This website'],img:'img/shots/formbuilder.webp',tag:['منشئ الأخبار','News builder']},
+ {ar:'تدقيق وتقييم تجربة المستخدم',en:'UX audit and evaluation',d:['مراجعة منتجك الحالي مقابل مبادئ الاستخدام والمعايير، وتسليم قائمة واضحة بالمشكلات مرتبة حسب أولويتها وتأثيرها على المستخدم.','A review of your current product against usability principles and standards, delivered as a clear list of issues ranked by priority and impact on users.'],c:[['التقييم وفق مبادئ الاستخدام','Heuristic evaluation'],['مراجعة رحلات المستخدم','User journey review'],['مراجعة الاتساق','Consistency review'],['توصيات مرتّبة بالأولوية','Prioritised recommendations']],ev:null,img:'img/design-audit.webp',pos:'0% 50%',tag:['الهيئة السعودية للسياحة','Saudi Tourism Authority']},
+ {nopm:1,ar:'إعادة التصميم والاختبار',en:'Design revamp and testing',d:['إعادة تصميم منتج قائم بناءً على ما يقوله المستخدمون والبيانات، ثم اختبار التصميم الجديد مع مستخدمين حقيقيين قبل إطلاقه.','Redesigning an existing product based on what users and data say, then testing the new design with real users before it ships.'],c:[['تحليل الوضع الحالي','Current-state review'],['إعادة التصميم','Redesign'],['اختبار الاستخدام','Usability testing'],['التحسين المستمر','Iteration']],ev:null,img:'img/design-audit.webp',pos:'100% 50%',tag:['الهيئة السعودية للسياحة','Saudi Tourism Authority']},
+ {nopm:1,ar:'أنظمة التصميم',en:'Design systems',d:['بناء نظام تصميم يجمع الألوان والخطوط والمكوّنات وإرشادات الاستخدام، ويعمل بالعربي والإنجليزي، حتى يبني الفريق بسرعة وباتساق.','Building a design system of colours, type, components and usage guidelines that works in Arabic and English, so teams build faster and stay consistent.'],c:[['الألوان والخطوط والمسافات','Tokens'],['المكوّنات','Components'],['إرشادات الاستخدام','Usage guidelines'],['من اليمين لليسار والعكس','RTL and LTR']],ev:['ضمان','Daman'],img:'img/daman-pages-perspective.webp',tag:['ضمان','Daman']}
+
+];
+const acc=document.getElementById('acc');
+acc.innerHTML=SV.map((s,i)=>{
+  const pic=s.img?`<div class="acc-pic"><span class="tag">${bi(s.tag[0],s.tag[1])}</span><img src="${s.img}" alt="" loading="lazy"${s.pos?` style="object-position:${s.pos}"`:''}></div>`:`<div class="acc-pic"><div class="cover ${s.cover}"><strong>${bi(s.cv[0],s.cv[1])}</strong></div></div>`;
+  if(s.nopm)return `<div class="acc-item static"><div class="acc-btn"><h3>${bi(s.ar,s.en)}</h3></div></div>`;
+  return `<div class="acc-item${i===0?' open':''}"><button class="acc-btn" type="button" aria-expanded="${i===0}" aria-controls="sv${i}"><h3>${bi(s.ar,s.en)}</h3>${s.nopm?'':'<span class="pm" aria-hidden="true"></span>'}</button><div class="acc-panel" id="sv${i}" role="region"><div class="acc-in"><div class="acc-grid"><div><p>${bi(s.d[0],s.d[1])}</p><ul class="dchips">${s.c.map(c=>`<li>${bi(c[0],c[1])}</li>`).join('')}</ul>${s.ev?`<p class="ev2">${bi('من أعمالي: ','From my work: ')}<b>${bi(s.ev[0],s.ev[1])}</b></p>`:''}</div>${pic}</div></div></div></div>`;
+}).join('');
+acc.addEventListener('click',e=>{const b=e.target.closest('button.acc-btn');if(!b)return;const it=b.parentElement;const open=!it.classList.contains('open');acc.querySelectorAll('.acc-item:not(.static)').forEach(x=>{x.classList.remove('open');x.querySelector('.acc-btn').setAttribute('aria-expanded','false');});if(open){it.classList.add('open');b.setAttribute('aria-expanded','true');}});
+
+const S=[['التفكير التجاري','Business thinking'],['تصميم المنتجات','Product design'],['إدارة المنتجات','Product management'],['تجربة المستخدم','User experience'],['واجهات المستخدم','User interface'],['هندسة التصميم','Design engineering'],['التصميم بالذكاء الاصطناعي','Vibe designing'],['العصف الذهني','Brainstorming'],['اختبار الاستخدام','Usability testing'],['البحث','Research'],['دورة حياة تطوير البرمجيات','SDLC']];
+document.getElementById('skills').innerHTML=S.map(s=>`<li>${bi(s[0],s[1])}</li>`).join('');
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+const root=document.documentElement, wipe=document.getElementById('wipe'), langT=document.getElementById('langT'), themeT=document.getElementById('themeT');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function apply(l){root.dataset.lang=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'حسن عزيز — مصمم منتجات':'Hassan Aziz — Product Designer';langT.setAttribute('aria-label',l==='ar'?'Switch to English':'التبديل إلى العربية');try{localStorage.setItem('ha-lang',l)}catch(e){}window.dispatchEvent(new Event('langchange'))}
+function setLang(l){if(l===root.dataset.lang)return;if(reduce){apply(l);return;}wipe.className='wipe';void wipe.offsetWidth;wipe.classList.add('go');if(l==='ar')wipe.classList.add('rev');setTimeout(()=>apply(l),330);}
+langT.addEventListener('click',()=>setLang(root.dataset.lang==='ar'?'en':'ar'));
+function setTheme(t){root.dataset.theme=t;themeT.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');try{localStorage.setItem('ha-theme',t)}catch(e){}}
+let th=null;try{th=localStorage.getItem('ha-theme')}catch(e){}
+setTheme(th==='dark'||th==='light'?th:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+themeT.addEventListener('click',()=>setTheme(root.dataset.theme==='dark'?'light':'dark'));
+/* rotating words in the headline */
+document.querySelectorAll('.rot').forEach(r=>{const ws=[...r.querySelectorAll('.w')];let i=0;if(reduce)return;setInterval(()=>{if(!r.offsetParent)return;const cur=ws[i];i=(i+1)%ws.length;const nx=ws[i];cur.classList.remove('on');cur.classList.add('out');nx.classList.remove('out');nx.classList.add('on');setTimeout(()=>cur.classList.remove('out'),750);},2400);});
+/* proposal shots */
+const SH1=[['img/shots/realestate.webp','الهيئة العامة للعقار، محرك الذكاء الرقابي','Real Estate General Authority, AI monitoring',1202,760],['img/shots/ewc.webp','كأس العالم لريادة الأعمال','Entrepreneurship World Cup',1323,760],['img/shots/horses-season.webp','الخيول العربية، الأبرز هذا الموسم','Arabian horses, season highlights',1052,760],['img/shots/kau.webp','جامعة الملك عبدالعزيز، بوابة المعرفة','King Abdulaziz University, knowledge portal',1216,760],['img/shots/sela-profile.webp','صلة، وزارة الثقافة','SELA, Ministry of Culture',975,760],['img/shots/ncgr.webp','المركز الوطني لنظم الموارد الحكومية','National Center for Government Resource Systems',1045,760],['img/shots/competitions.webp','منصة المسابقات المفتوحة','Open competitions platform',1315,760]];
+const SH2=[['img/shots/cabinet.webp','وزارة شؤون مجلس الوزراء، الإحصاءات','Ministry of Cabinet Affairs, statistics',905,760],['img/shots/formbuilder.webp','مركز الملك عبدالعزيز للخيل العربية، منشئ الأخبار','Arabian Horse Center, news builder',1158,760],['img/shots/hobbies.webp','لوحة الهوايات، نظرة عامة','Hobbies dashboard overview',906,760],['img/shots/horse-center.webp','مركز الملك عبدالعزيز للخيل العربية الأصيلة','King Abdulaziz Arabian Horse Center',1285,760],['img/shots/film-initiatives.webp','المبادرات والبرامج، صناعة الأفلام','Film initiatives and programmes',1159,760],['img/shots/jockey.webp','نادي سباقات الخيل، الملف الشخصي','Jockey Club of Saudi Arabia, profile',975,760],['img/shots/equestrian.webp','الفروسية في المملكة','Equestrian storytelling',1052,760],['img/shots/sela-quote.webp','صلة، الهوية','SELA, identity',1363,760]];
+const shotHTML=arr=>arr.map(x=>`<figure class="shot"><img src="${x[0]}" alt="${x[2]}" width="${x[3]}" height="${x[4]}" decoding="async"><figcaption>${bi(x[1],x[2])}</figcaption></figure>`).join('');
+const sr=[document.getElementById('srow1'),document.getElementById('srow2')];
+sr[0].innerHTML=shotHTML(SH1);sr[1].innerHTML=shotHTML(SH2);
+const srS=sr.map(()=>({off:0,v:0,drag:false}));
+const srF=[3,3];/* the pair of screens that sits in the middle of the screen when the section is centred */
+sr.forEach((tr,i)=>{const row=tr.parentElement,st=srS[i];let sx=0,so=0,lx=0,lt=0,moved=false;
+  row.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;st.drag=true;moved=false;sx=lx=e.clientX;so=st.off;lt=performance.now();st.v=0;row.classList.add('drag');row.setPointerCapture(e.pointerId);});
+  row.addEventListener('pointermove',e=>{if(!st.drag)return;const dx=e.clientX-sx;if(Math.abs(dx)>4)moved=true;st.off=so+dx;const t=performance.now();st.v=(e.clientX-lx)/Math.max(1,t-lt)*16;lx=e.clientX;lt=t;});
+  const end=()=>{st.drag=false;row.classList.remove('drag');};
+  row.addEventListener('pointerup',end);row.addEventListener('pointercancel',end);
+  row.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();e.stopPropagation();st.off-=e.deltaX;}},{passive:false});
+});
+let saved=null;try{saved=localStorage.getItem('ha-lang')}catch(e){}
+if(saved==='en'||saved==='ar')apply(saved);
+
+/* marquee */
+const M1=[["تصميم المنتجات","Product design"],["تجربة المستخدم","UX research"],["اختبار الاستخدام","Usability testing"],["مواقع حكومية","Government websites"],["معايير DGA","DGA standards"],["لوحات التحكم","Dashboards"],["العروض التقديمية","Presentations"],["هندسة التصميم","Design engineering"],["عربي / إنجليزي","Arabic / English"]];
+const M2=[["وزارة الثقافة","Ministry of Culture"],["Visit Saudi","Visit Saudi"],["مجلس الضمان الصحي","Council of Health Insurance"],["الرياض الخضراء","Green Riyadh"],["هيئة فنون العمارة والتصميم","Architecture and Design Commission"],["وزارة السياحة الليبية","Libya Ministry of Tourism"],["TAM","TAM"]];
+const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg>';
+const set=(arr,sep,hid)=>`<span class="set"${hid?' aria-hidden="true"':''}>`+arr.map(x=>`<span class="it">${bi(x[0],x[1])}</span><span class="sep">${sep}</span>`).join('')+'</span>';
+const rows=[[document.getElementById('mq1'),M1,star],[document.getElementById('mq2'),M2,'<i></i>']].map(([el,arr,sep])=>{el.innerHTML=set(arr,sep,false)+set(arr,sep,true)+set(arr,sep,true);return {el,dir:+el.parentElement.dataset.dir,x:0,w:0};});
+const measure=()=>rows.forEach(r=>{r.w=r.el.querySelector('.set').getBoundingClientRect().width;});
+measure();window.addEventListener('resize',measure);window.addEventListener('langchange',()=>setTimeout(measure,60));
+document.fonts&&document.fonts.ready.then(measure);
+let paused=reduce, vel=0, lastY=scrollY, lastT=performance.now();
+const pb=document.getElementById('mqp');
+if(reduce)pb.setAttribute('aria-pressed','true');
+pb.addEventListener('click',()=>{paused=!paused;pb.setAttribute('aria-pressed',paused);pb.setAttribute('aria-label',paused?'Play moving text':'Pause moving text');});
+
+/* parallax + progress */
+const pxEls=[...document.querySelectorAll('[data-px]')];
+const heads=[...document.querySelectorAll('main h2.disp')].filter(h=>!h.closest('.svc-side'));
+const prog=document.getElementById('prog');
+function frame(t){
+  const dt=Math.min(64,t-lastT);lastT=t;
+  const y=scrollY;vel=vel*0.9+(y-lastY)*0.1;lastY=y;
+  if(!paused){const boost=1+Math.min(6,Math.abs(vel)*0.35);rows.forEach(r=>{if(!r.w)return;r.x+=r.dir*0.045*dt*boost;r.x=((r.x% r.w)-r.w)%r.w;r.el.style.transform=`translate3d(${r.x}px,0,0)`;});}
+  if(!reduce){
+    const vh=innerHeight, narrow=innerWidth<860;
+    pxEls.forEach(el=>{const b=el.parentElement.getBoundingClientRect();const c=(b.top+b.height/2-vh/2);const v=Math.max(-26,Math.min(26,c*+el.dataset.px));el.style.translate=`0 ${v.toFixed(1)}px`;});
+    const rtl=root.dir==='rtl'?-1:1;
+    heads.forEach(h=>{const b=h.getBoundingClientRect();if(b.bottom<-50||b.top>vh+50)return;const c=(b.top-vh*0.6)/vh;h.style.translate=narrow?'':`${(c*-40*rtl).toFixed(1)}px 0`;});
+  }
+  {const vh=innerHeight;sr.forEach((tr,i)=>{const st=srS[i],row=tr.parentElement,b=row.getBoundingClientRect();if(b.bottom<-300||b.top>vh+300)return;const span=Math.max(0,tr.scrollWidth-row.clientWidth);const fa=tr.children[srF[i]],fb=tr.children[srF[i]+1];const mid=fa&&fb?(fa.offsetLeft+fb.offsetLeft+fb.offsetWidth)/2:span/2+row.clientWidth/2;const x0=Math.min(0,Math.max(-span,row.clientWidth/2-mid));let base;if(reduce){base=x0;}else{const p=(vh-b.top)/(vh+b.height);base=x0+(+row.dataset.sdir)*(p-.5)*Math.min(span,1400)*.9;}st.v*=.92;if(!st.drag)st.off+=st.v;let x=base+st.off;if(x>0){st.off-=x;x=0;st.v=0;}if(x<-span){st.off+=-span-x;x=-span;st.v=0;}tr.style.transform=`translate3d(${x.toFixed(1)}px,0,0)`;});}
+  const max=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${max>0?(y/max).toFixed(4):0})`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+if(!reduce){
+  document.querySelectorAll('.btn,.pill').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=`${((e.clientX-r.left-r.width/2)*0.18).toFixed(1)}px ${((e.clientY-r.top-r.height/2)*0.25).toFixed(1)}px`;});
+    b.addEventListener('pointerleave',()=>{b.style.translate='';});
+  });
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12});
+  document.querySelectorAll('main section:not(.hero) .lead, .card, .lrow, .acc-item, .tl li, .clist div').forEach((el,i)=>{el.classList.add('rise');el.style.transitionDelay=`${(i%6)*60}ms`;io.observe(el);});
+  document.querySelectorAll('.facts b').forEach(b=>{const m=b.textContent.match(/(\d+)(\D*)/);if(!m)return;const n=+m[1],suf=m[2];const t0=performance.now();const tick=t=>{const p=Math.min(1,(t-t0)/1100);const e=1-Math.pow(1-p,3);b.textContent=Math.round(n*e)+suf;if(p<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);});
+}
+(function(){
+  if(!matchMedia('(pointer: fine)').matches)return;
+  const c=document.getElementById('cur'),d=document.getElementById('curDot');
+  let x=-100,y=-100,rx=-100,ry=-100,seen=false;
+  addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;d.style.transform=`translate3d(${x}px,${y}px,0)`;if(!seen){seen=true;rx=x;ry=y;root.classList.add('has-cur');}
+    const t=e.target.closest&&e.target.closest('a,button,[role=button],.card,.shot,.lrow');
+    const big=!!(t&&t.matches('.card,.shot'));c.classList.toggle('big',big);c.classList.toggle('hot',!!t&&!big);d.classList.toggle('hide',!!t);},{passive:true});
+  document.addEventListener('pointerleave',()=>root.classList.remove('has-cur'));
+  document.addEventListener('pointerenter',()=>{if(seen)root.classList.add('has-cur');});
+  const k=reduce?1:.18;
+  (function loop(){rx+=(x-rx)*k;ry+=(y-ry)*k;c.style.transform=`translate3d(${rx.toFixed(1)}px,${ry.toFixed(1)}px,0)`;requestAnimationFrame(loop);})();
+})();
+/* slower, eased wheel scrolling (native for touch, keyboard and reduced motion) */
+(function(){
+  if(reduce||!matchMedia('(pointer: fine)').matches)return;
+  root.style.scrollBehavior='auto';
+  let cur=scrollY,tgt=scrollY,on=false;
+  const max=()=>document.documentElement.scrollHeight-innerHeight;
+  const tick=()=>{cur+=(tgt-cur)*.075;if(Math.abs(tgt-cur)<.4){cur=tgt;on=false;}scrollTo(0,cur);if(on)requestAnimationFrame(tick);};
+  const go=y=>{tgt=Math.max(0,Math.min(max(),y));if(!on){on=true;cur=scrollY;requestAnimationFrame(tick);}};
+  addEventListener('wheel',e=>{if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;e.preventDefault();const k=e.deltaMode===1?32:e.deltaMode===2?innerHeight:1;go((on?tgt:scrollY)+e.deltaY*k*.55);},{passive:false});
+  addEventListener('scroll',()=>{if(!on){cur=tgt=scrollY;}},{passive:true});
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const el=id?document.getElementById(id):null;if(!el&&id!=='top')return;e.preventDefault();const y=id==='top'?0:el.getBoundingClientRect().top+scrollY-76;go(y);});
+})();
+/* stacked cover that follows the cursor over the project list */
+(function(){
+  if(!matchMedia('(pointer: fine)').matches)return;
+  const pk=document.getElementById('peek'),pin=document.getElementById('peekIn'),[l3,l2,l1]=pin.children,nm=l1.querySelector('strong'),ty=l1.querySelector('small');
+  const C=['c-red','c-ink','c-card'];let x=0,y=0,px=0,py=0,on=false,cur=-1,run=false;
+  const loop=()=>{const k=reduce?1:.14;const ox=px;px+=(x-px)*k;py+=(y-py)*k;const v=Math.max(-12,Math.min(12,(px-ox)*.6));pk.style.transform=`translate3d(${px.toFixed(1)}px,${py.toFixed(1)}px,0) rotate(${v.toFixed(2)}deg)`;if(on||Math.abs(x-px)>.5)requestAnimationFrame(loop);else run=false;};
+  const kick=()=>{if(!run){run=true;requestAnimationFrame(loop);}};
+  list.addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;const row=e.target.closest('.lrow');if(!row)return;const i=+row.dataset.i;if(!on){px=x;py=y;on=true;pk.classList.add('on');}
+    if(i!==cur){cur=i;const p=LST[i];nm.innerHTML=bi(p.ar,p.en);ty.innerHTML=bi(p.box[0],p.box[1]);const a=C[i%3],b=C[(i+1)%3],c=C[(i+2)%3];l1.className='pk pk1 '+(p.img?'has-img':a);l1.style.backgroundImage=p.img?`url(${p.img})`:'';l1.style.backgroundSize=p.fit||'';l1.style.backgroundColor=p.fit?'#0B0B0F':'';l2.className='pk pk2 '+b;l3.className='pk pk3 '+c;pk.classList.add('flip');setTimeout(()=>pk.classList.remove('flip'),180);}
+    kick();});
+  list.addEventListener('pointerleave',()=>{on=false;cur=-1;pk.classList.remove('on');kick();});
+})();
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.innerHTML=bi('تم النسخ','Copied');}catch(e){b.innerHTML=bi('انسخ البريد يدوياً','Copy it manually');}}));
+}
+</script>
+</body>
+</html>
