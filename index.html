@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-lang="ar">
+<html lang="en" dir="ltr" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -624,7 +624,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 
 const root=document.documentElement, wipe=document.getElementById('wipe'), langT=document.getElementById('langT'), themeT=document.getElementById('themeT');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function apply(l){root.dataset.lang=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'حسن عزيز — مصمم منتجات':'Hassan Aziz — Product Designer';langT.setAttribute('aria-label',l==='ar'?'Switch to English':'التبديل إلى العربية');try{localStorage.setItem('ha-lang',l)}catch(e){}window.dispatchEvent(new Event('langchange'))}
+function apply(l){root.dataset.lang=l;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';document.title=l==='ar'?'حسن عزيز — مصمم منتجات':'Hassan Aziz — Product Designer';langT.setAttribute('aria-label',l==='ar'?'Switch to English':'التبديل إلى العربية');try{localStorage.setItem('ha-lang2',l)}catch(e){}window.dispatchEvent(new Event('langchange'))}
 function setLang(l){if(l===root.dataset.lang)return;if(reduce){apply(l);return;}wipe.className='wipe';void wipe.offsetWidth;wipe.classList.add('go');if(l==='ar')wipe.classList.add('rev');setTimeout(()=>apply(l),330);}
 langT.addEventListener('click',()=>setLang(root.dataset.lang==='ar'?'en':'ar'));
 function setTheme(t){root.dataset.theme=t;themeT.setAttribute('aria-label',t==='dark'?'Switch to light mode':'Switch to dark mode');try{localStorage.setItem('ha-theme',t)}catch(e){}}
@@ -648,7 +648,7 @@ sr.forEach((tr,i)=>{const row=tr.parentElement,st=srS[i];let sx=0,so=0,lx=0,lt=0
   row.addEventListener('pointerup',end);row.addEventListener('pointercancel',end);
   row.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){e.preventDefault();e.stopPropagation();st.off-=e.deltaX;}},{passive:false});
 });
-let saved=null;try{saved=localStorage.getItem('ha-lang')}catch(e){}
+let saved=null;try{saved=localStorage.getItem('ha-lang2')}catch(e){}
 if(saved==='en'||saved==='ar')apply(saved);
 
 /* marquee */
