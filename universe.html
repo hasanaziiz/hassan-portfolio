@@ -167,7 +167,7 @@ html.ld{overflow:hidden}
 .tile{position:absolute;width:var(--t,58px);height:var(--t,58px);translate:-50% -50%;display:grid;place-items:center;background:var(--bg);border:1.5px solid var(--ink);font:400 calc(var(--t,58px)*.46)/1 "Bebas Neue",Impact,sans-serif;color:var(--ink);letter-spacing:.02em}
 .tile.f-red{background:var(--red);border-color:var(--red);color:#fff}
 .tile.f-ink{background:var(--ink);color:var(--bg)}
-.tile svg{width:calc(var(--t,58px)*.62);height:calc(var(--t,58px)*.62);overflow:visible}
+.tile svg{width:calc(var(--t,58px)*.56);height:calc(var(--t,58px)*.56);overflow:visible}
 .tile.dvt{--t:48px}
 .core{position:absolute;width:128px;height:128px;margin:-64px 0 0 -64px;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 14px color-mix(in srgb,var(--red) 14%,transparent),0 0 0 34px color-mix(in srgb,var(--red) 6%,transparent)}
 .core span{font:400 40px/.7 "Kristi","Brush Script MT",cursive;translate:0 4px}
@@ -190,13 +190,14 @@ html.ld{overflow:hidden}
 .stg p{margin:0;color:var(--mut);font-size:clamp(15px,1.15vw,17px);max-width:30ch}
 .el{position:relative;width:min(78vw,330px);aspect-ratio:3/4;max-height:calc(100svh - 230px);display:grid;grid-template-rows:auto 1fr auto;padding:clamp(16px,1.6vw,22px);border:1.5px solid var(--ink);background:var(--bg);transition:background .35s var(--ease),color .35s var(--ease),translate .45s var(--spring)}
 .el .eh{display:flex;justify-content:space-between;font:400 17px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.08em;color:var(--mut)}
-.el .sym{align-self:center;font:400 clamp(120px,13vw,190px)/.8 "Bebas Neue",Impact,sans-serif;letter-spacing:-.01em;transition:color .35s,translate .5s var(--spring)}
+.el .sym{align-self:center;justify-self:start;transition:translate .5s var(--spring),scale .5s var(--spring)}
+.el .sym .lg{display:block;width:clamp(88px,8.5vw,128px);height:clamp(88px,8.5vw,128px)}
+.el.f-red .sym .lg{color:#fff!important}
 .el h3{margin:0;font:400 clamp(32px,2.8vw,42px)/.95 "Bebas Neue",Impact,sans-serif;letter-spacing:.01em}
 .el p{margin:.5em 0 0;font-size:14.5px;line-height:1.55;color:var(--mut)}
 .el.f-red{background:var(--red);border-color:var(--red);color:#fff}.el.f-red .eh,.el.f-red p{color:rgba(255,255,255,.82)}
 .el.f-ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}.el.f-ink .eh,.el.f-ink p{color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.el:hover{translate:0 -8px}.el:hover .sym{translate:0 -6px}
-.el:not(.f-red):hover .sym{color:var(--red)}
+.el:hover{translate:0 -8px}.el:hover .sym{translate:0 -6px;scale:1.06}
 .hud{display:flex;align-items:center;gap:18px;padding-inline:var(--pad);font-size:14px;color:var(--mut)}
 .hud .bar{flex:1;height:2px;background:color-mix(in srgb,var(--ln) 60%,transparent);position:relative;overflow:hidden}
 .hud .bar i{position:absolute;inset-block:0;inset-inline-start:0;width:100%;background:var(--red);transform-origin:left;scale:0 1}
@@ -223,6 +224,10 @@ html.ld{overflow:hidden}
 .stage .cap{position:absolute;inset-inline-start:16px;top:14px;font:400 15px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.12em;color:var(--mut)}
 .dev{position:absolute;left:50%;top:50%;width:var(--w);translate:-50% -50%;opacity:0;scale:.78;rotate:-4deg;transition:left 1s var(--ease),top 1s var(--ease),width 1s var(--ease),scale .9s var(--ease),rotate 1s var(--ease),opacity .55s var(--ease)}
 .dev svg{display:block;width:100%;height:auto;overflow:visible}
+.dev .ph{background:var(--bg);border:1.5px solid var(--ink);padding:6px;box-shadow:0 22px 40px -24px rgba(0,0,0,.55)}
+.dev .ph img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.05);transition:filter .9s var(--ease)}
+.dev.on .ph img{filter:none}
+.stage.all .dev .ph{padding:4px}
 .dev .dim{position:absolute;inset-inline-end:-6px;top:-30px;font:400 20px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.06em;color:var(--red);direction:ltr;transition:opacity .4s}
 .dev.on{opacity:1;scale:1;rotate:0deg}
 .stage.all .dev{opacity:1;scale:1;left:var(--dx);top:var(--dy);width:var(--dw);rotate:var(--dr)}
@@ -236,6 +241,9 @@ html.ld{overflow:hidden}
   .stage{order:-1;max-height:46svh;margin-inline:auto}
   .dlist li{display:none}.dlist li.on{display:grid;border-top:1px solid var(--ln)}.dlist{border-top:0}
 }
+
+/* credits */
+.credit{font-size:12.5px;line-height:1.6;color:var(--mut);margin-block:18px 0}
 
 /* closing */
 .outro{padding-block:clamp(90px,16vh,170px) clamp(60px,10vh,110px);border-top:1px solid var(--ln)}
@@ -315,6 +323,7 @@ footer{border-top:1px solid var(--ln);padding:26px 0;font-size:14px;color:var(--
         <div class="stage" id="stage" aria-hidden="true"><span class="cap" id="cap"></span><span class="big" id="big">01</span></div>
       </div>
     </div>
+    <p class="wrap credit"><span lang="ar">صور الأجهزة من ويكيميديا كومنز (CC BY-SA 4.0): Kyu3a، 茅野ふたば، メイド理世، Hajoon0102. الشعارات من Simple Icons، وهي علامات تجارية لأصحابها.</span><span lang="en">Device photos from Wikimedia Commons (CC BY-SA 4.0) by Kyu3a, 茅野ふたば, メイド理世 and Hajoon0102, converted to greyscale and cropped. Logos via Simple Icons; trademarks of their owners.</span></p>
   </section>
 
   <section class="outro" aria-labelledby="o-h">
@@ -340,30 +349,32 @@ const ARW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 
 document.querySelectorAll('.pill i').forEach(i=>i.innerHTML=ARW);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root=document.documentElement;
+const LOGO={"figma": {"c": "#F24E1E", "p": "M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"}, "adobephotoshop": {"c": "#31A8FF", "p": "M9.85 8.42c-.37-.15-.77-.21-1.18-.2-.26 0-.49 0-.68.01-.2-.01-.34 0-.41.01v3.36c.14.01.27.02.39.02h.53c.39 0 .78-.06 1.15-.18.32-.09.6-.28.82-.53.21-.25.31-.59.31-1.03.01-.31-.07-.62-.23-.89-.17-.26-.41-.46-.7-.57zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.899c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.391 11.65c-.399.56-.959.98-1.609 1.22-.68.25-1.43.34-2.25.34-.24 0-.4 0-.5-.01s-.24-.01-.43-.01v3.209c.01.07-.04.131-.11.141H5.52c-.08 0-.12-.041-.12-.131V6.42c0-.07.03-.11.1-.11.17 0 .33 0 .56-.01.24-.01.49-.01.76-.02s.56-.01.87-.02c.31-.01.61-.01.91-.01.82 0 1.5.1 2.06.31.5.17.96.45 1.34.82.32.32.57.71.73 1.14.149.42.229.85.229 1.3.001.86-.199 1.57-.6 2.13zm7.091 3.89c-.28.4-.671.709-1.12.891-.49.209-1.09.318-1.811.318-.459 0-.91-.039-1.359-.129-.35-.061-.7-.17-1.02-.32-.07-.039-.121-.109-.111-.189v-1.74c0-.029.011-.07.041-.09.029-.02.06-.01.09.01.39.23.8.391 1.24.49.379.1.779.15 1.18.15.38 0 .65-.051.83-.141.16-.07.27-.24.27-.42 0-.141-.08-.27-.24-.4-.16-.129-.489-.279-.979-.471-.51-.18-.979-.42-1.42-.719-.31-.221-.569-.51-.761-.85-.159-.32-.239-.67-.229-1.021 0-.43.12-.84.341-1.21.25-.4.619-.72 1.049-.92.469-.239 1.059-.349 1.769-.349.41 0 .83.03 1.24.09.3.04.59.12.86.23.039.01.08.05.1.09.01.04.02.08.02.12v1.63c0 .04-.02.08-.05.1-.09.02-.14.02-.18 0-.3-.16-.62-.27-.96-.34-.37-.08-.74-.13-1.12-.13-.2-.01-.41.02-.601.07-.129.03-.24.1-.31.2-.05.08-.08.18-.08.27s.04.18.101.26c.09.11.209.2.34.27.229.12.47.23.709.33.541.18 1.061.43 1.541.73.33.209.6.49.789.83.16.318.24.67.23 1.029.011.471-.129.94-.389 1.331z"}, "adobeillustrator": {"c": "#FF9A00", "p": "M10.53 10.73c-.1-.31-.19-.61-.29-.92-.1-.31-.19-.6-.27-.89-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.14.51-.29.98-.44 1.4h2.54c-.06-.211-.14-.46-.23-.721-.09-.269-.18-.559-.27-.859zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM14.7 16.83h-2.091c-.069.01-.139-.04-.159-.11l-.82-2.38H7.91l-.76 2.35c-.02.09-.1.15-.19.141H5.08c-.11 0-.14-.061-.11-.18L8.19 7.38c.03-.1.06-.21.1-.33.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.08 0 .12.03.13.08l3.65 10.3c.03.109 0 .16-.1.16zm3.4-.15c0 .11-.039.16-.129.16H16.01c-.1 0-.15-.061-.15-.16v-7.7c0-.1.041-.14.131-.14h1.98c.09 0 .129.05.129.14v7.7zm-.209-9.03c-.231.24-.571.37-.911.35-.33.01-.65-.12-.891-.35-.23-.25-.35-.58-.34-.92-.01-.34.12-.66.359-.89.242-.23.562-.35.892-.35.391 0 .689.12.91.35.22.24.34.56.33.89.01.34-.11.67-.349.92z"}, "adobeaftereffects": {"c": "#9999FF", "p": "M8.54 10.73c-.1-.31-.19-.61-.29-.92s-.19-.6-.27-.89c-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.13.51-.29.98-.44 1.4h2.54c-.06-.21-.14-.46-.23-.72-.09-.27-.18-.56-.27-.86zm8.58-.29c-.55-.03-1.07.26-1.33.76-.12.23-.19.47-.22.72h2.109c.26 0 .45 0 .57-.01.08-.01.16-.03.23-.08v-.1c0-.13-.021-.25-.061-.37-.178-.56-.708-.94-1.298-.92zM19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zm-7.04 16.511h-2.09c-.07.01-.14-.041-.16-.11l-.82-2.4H5.92l-.76 2.36c-.02.09-.1.15-.19.14H3.09c-.11 0-.14-.06-.11-.18L6.2 7.39c.03-.1.06-.19.1-.31.04-.21.06-.43.06-.65-.01-.05.03-.1.08-.11h2.59c.07 0 .12.03.13.08l3.65 10.25c.03.11.001.161-.1.161zm7.851-3.991c-.021.189-.031.33-.041.42-.01.07-.069.13-.14.13-.06 0-.17.01-.33.021-.159.02-.35.029-.579.029-.23 0-.471-.04-.73-.04h-3.17c.039.31.14.62.31.89.181.271.431.48.729.601.4.17.841.26 1.281.25.35-.011.699-.04 1.039-.11.311-.039.61-.119.891-.23.05-.039.08-.02.08.08v1.531c0 .039-.01.08-.021.119-.021.03-.04.051-.069.07-.32.14-.65.24-1 .3-.471.09-.94.13-1.42.12-.761 0-1.4-.12-1.92-.35-.49-.211-.921-.541-1.261-.95-.319-.39-.55-.83-.69-1.31-.14-.471-.209-.961-.209-1.461 0-.539.08-1.07.25-1.59.16-.5.41-.96.75-1.37.33-.4.739-.72 1.209-.95.471-.23 1.03-.31 1.67-.31.531-.01 1.06.09 1.55.31.41.18.77.45 1.05.8.26.34.47.72.601 1.14.129.4.189.81.189 1.22 0 .24-.01.45-.019.64z"}, "claude": {"c": "#D97757", "p": "m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"}, "openai": {"c": "var(--ink)", "p": "M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"}, "notion": {"c": "var(--ink)", "p": "M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"}, "jira": {"c": "light-dark(#0052CC,#4C9AFF)", "p": "M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"}, "miro": {"c": "var(--ink)", "p": "M17.392 0H13.9L17 4.808 10.444 0H6.949l3.102 6.3L3.494 0H0l3.05 8.131L0 24h3.494L10.05 6.985 6.949 24h3.494L17 5.494 13.899 24h3.493L24 3.672 17.392 0z"}};
+const lg=(k,cls)=>`<svg class="${cls||"lg"}" viewBox="0 0 24 24" aria-hidden="true" style="color:${LOGO[k].c}"><path fill="currentColor" d="${LOGO[k].p}"/></svg>`;
 
 /* the work, in the order it happens */
 const STAGES=[
  {k:['خطّط','plan'],d:['قبل أي شاشة: ملاحظات وتذاكر وورش عمل.','Before any screen: notes, tickets and workshops.'],tools:[
-  {s:'No',n:'Notion',c:['توثيق','Docs'],r:['الملاحظات والملخصات والتوثيق.','Notes, briefs and documentation.']},
-  {s:'Ji',n:'Jira',c:['سير العمل','Workflow'],r:['التذاكر والسبرنتات والتسليم للمطورين.','Tickets, sprints and handoff to developers.']},
-  {s:'Mi',n:'Miro',c:['ورش عمل','Workshops'],r:['ورش العمل ومسارات المستخدم ورحلاته.','Workshops, user flows and journey maps.']}]},
+  {s:'No',k:'notion',n:'Notion',c:['توثيق','Docs'],r:['الملاحظات والملخصات والتوثيق.','Notes, briefs and documentation.']},
+  {s:'Ji',k:'jira',n:'Jira',c:['سير العمل','Workflow'],r:['التذاكر والسبرنتات والتسليم للمطورين.','Tickets, sprints and handoff to developers.']},
+  {s:'Mi',k:'miro',n:'Miro',c:['ورش عمل','Workshops'],r:['ورش العمل ومسارات المستخدم ورحلاته.','Workshops, user flows and journey maps.']}]},
  {k:['صمّم','design'],d:['هنا تجتمع الشاشات والمسارات والأنظمة.','Where the screens, flows and systems come together.'],tools:[
-  {s:'Fi',n:'Figma',f:'f-red',c:['تصميم','Design'],r:['الشاشات والنماذج الأولية وأنظمة التصميم.','Screens, prototypes and design systems.']}]},
+  {s:'Fi',k:'figma',n:'Figma',f:'f-red',c:['تصميم','Design'],r:['الشاشات والنماذج الأولية وأنظمة التصميم.','Screens, prototypes and design systems.']}]},
  {k:['أتقن','craft'],d:['الصور والرسومات، مصقولة باليد.','Images and vectors, polished by hand.'],tools:[
-  {s:'Ps',n:'Photoshop',c:['صور','Images'],r:['تعديل الصور وتجهيز الموك أب.','Image editing and mockups.']},
-  {s:'Ai',n:'Illustrator',c:['فيكتور','Vectors'],r:['الأيقونات والرسومات وملفات الفيكتور.','Icons, illustrations and vector assets.']}]},
+  {s:'Ps',k:'adobephotoshop',n:'Photoshop',c:['صور','Images'],r:['تعديل الصور وتجهيز الموك أب.','Image editing and mockups.']},
+  {s:'Ai',k:'adobeillustrator',n:'Illustrator',c:['فيكتور','Vectors'],r:['الأيقونات والرسومات وملفات الفيكتور.','Icons, illustrations and vector assets.']}]},
  {k:['حرّك','move'],d:['ثم يبدأ التصميم بالحركة.','Then the design starts to move.'],tools:[
-  {s:'Ae',n:'After Effects',c:['حركة','Motion'],r:['الموشن والانتقالات والتفاعلات الدقيقة.','Motion, transitions and micro-interactions.']}]},
+  {s:'Ae',k:'adobeaftereffects',n:'After Effects',c:['حركة','Motion'],r:['الموشن والانتقالات والتفاعلات الدقيقة.','Motion, transitions and micro-interactions.']}]},
  {k:['فكّر','think'],d:['شريكان في التفكير، مفتوحان في كل خطوة.','Two thinking partners, open at every step.'],tools:[
-  {s:'Cl',n:'Claude',f:'f-ink',c:['ذكاء اصطناعي','AI'],r:['البحث والكتابة والبناء بالكود، وهذا الموقع منها.','Research, writing and building in code. This site included.']},
-  {s:'Gp',n:'ChatGPT',c:['ذكاء اصطناعي','AI'],r:['البحث والأفكار والمسودات السريعة.','Research, ideas and quick drafts.']}]}
+  {s:'Cl',k:'claude',n:'Claude',f:'f-ink',c:['ذكاء اصطناعي','AI'],r:['البحث والكتابة والبناء بالكود، وهذا الموقع منها.','Research, writing and building in code. This site included.']},
+  {s:'Gp',k:'openai',n:'ChatGPT',c:['ذكاء اصطناعي','AI'],r:['البحث والأفكار والمسودات السريعة.','Research, ideas and quick drafts.']}]}
 ];
 const DEV=[
- {id:'mbp',n:['ماك بوك برو 14 إنش','MacBook Pro 14″'],r:['هنا يحدث معظم الشغل.','Where most of the work happens.'],dim:'14″',w:'74%',d:['38%','42%','52%','0deg']},
- {id:'ipad',n:['آيباد برو 12.9 إنش','iPad Pro 12.9″'],r:['مراجعة التصميمات على مقاس التابلت.','Reviewing designs at tablet size.'],dim:'12.9″',w:'40%',d:['80%','38%','25%','7deg']},
- {id:'iph',n:['آيفون 16 برو ماكس','iPhone 16 Pro Max'],r:['تجربة كل شاشة موبايل على جهاز حقيقي.','Testing every mobile screen on a real device.'],dim:'6.9″',w:'22%',d:['63%','76%','11%','-14deg']},
- {id:'pods',n:['إيربودز برو 2','AirPods Pro 2'],r:['التركيز والمكالمات والاجتماعات.','Focus, calls and meetings.'],dim:'',w:'36%',d:['16%','80%','16%','6deg']},
- {id:'mouse',n:['لوجيتك MX Master 4','Logitech MX Master 4'],r:['دقة في كل بكسل.','Precision for every pixel.'],dim:'',w:'24%',d:['37%','82%','10%','-8deg']}
+ {id:'mbp',img:'img/universe/mbp.webp',n:['ماك بوك برو 14 إنش','MacBook Pro 14″'],r:['هنا يحدث معظم الشغل.','Where most of the work happens.'],dim:'14″',w:'58%',d:['29%','37%','40%','-3deg']},
+ {id:'ipad',img:'img/universe/ipad.webp',n:['آيباد برو 12.9 إنش','iPad Pro 12.9″'],r:['مراجعة التصميمات على مقاس التابلت.','Reviewing designs at tablet size.'],dim:'12.9″',w:'38%',d:['71%','34%','23%','5deg']},
+ {id:'iph',img:'img/universe/iph.webp',n:['آيفون 16 برو ماكس','iPhone 16 Pro Max'],r:['تجربة كل شاشة موبايل على جهاز حقيقي.','Testing every mobile screen on a real device.'],dim:'6.9″',w:'33%',d:['89%','66%','15%','-7deg']},
+ {id:'pods',img:'img/universe/pods.webp',n:['إيربودز برو 2','AirPods Pro 2'],r:['التركيز والمكالمات والاجتماعات.','Focus, calls and meetings.'],dim:'',w:'70%',d:['36%','82%','34%','2deg']},
+ {id:'mouse',n:['لوجيتك MX Master 4','Logitech MX Master 4'],r:['دقة في كل بكسل.','Precision for every pixel.'],dim:'',w:'24%',d:['67%','78%','9%','-10deg']}
 ];
 const ALL={n:['كلهم على مكتب واحد','All on one desk'],r:['هذا هو المكتب الذي تبدأ منه كل الأفكار.','The desk where every idea starts.']};
 
@@ -371,7 +382,7 @@ const ALL={n:['كلهم على مكتب واحد','All on one desk'],r:['هذا 
 const track=document.getElementById('track');let ti=0;const order=[];
 track.innerHTML=STAGES.map((st,si)=>{
   const head=`<div class="stg" data-si="${si}"><span class="sn">${bi('المرحلة','Stage')} 0${si+1}</span><b>(${bi(st.k[0],st.k[1])})</b><p>${bi(st.d[0],st.d[1])}</p></div>`;
-  return head+st.tools.map(t=>{ti++;order.push(si);return `<article class="el ${t.f||''}" data-si="${si}"><div class="eh"><span>${String(ti).padStart(2,'0')}</span><span>${bi(t.c[0],t.c[1])}</span></div><div class="sym" aria-hidden="true">${t.s}</div><div><h3>${t.n}</h3><p>${bi(t.r[0],t.r[1])}</p></div></article>`;}).join('');
+  return head+st.tools.map(t=>{ti++;order.push(si);return `<article class="el ${t.f||''}" data-si="${si}"><div class="eh"><span>${String(ti).padStart(2,'0')}</span><span>${bi(t.c[0],t.c[1])}</span></div><div class="sym">${lg(t.k)}</div><div><h3>${t.n}</h3><p>${bi(t.r[0],t.r[1])}</p></div></article>`;}).join('');
 }).join('');
 const TOTAL=ti;
 const hs=document.getElementById('hs'),hudSt=document.getElementById('hudSt'),hudBar=document.getElementById('hudBar'),hudCt=document.getElementById('hudCt');
@@ -380,7 +391,7 @@ function sizeHS(){if(reduce)return;const span=Math.max(0,track.scrollWidth-inner
 
 /* devices stage */
 const stage=document.getElementById('stage'),dlist=document.getElementById('dlist'),cap=document.getElementById('cap'),big=document.getElementById('big'),dv=document.getElementById('dv');
-stage.insertAdjacentHTML('beforeend',DEV.map(d=>`<div class="dev" data-id="${d.id}" style="--w:${d.w};--dx:${d.d[0]};--dy:${d.d[1]};--dw:${d.d[2]};--dr:${d.d[3]}">${d.dim?`<span class="dim">${d.dim}</span>`:''}<svg><use href="#d-${d.id}"/></svg></div>`).join(''));
+stage.insertAdjacentHTML('beforeend',DEV.map(d=>`<div class="dev" data-id="${d.id}" style="--w:${d.w};--dx:${d.d[0]};--dy:${d.d[1]};--dw:${d.d[2]};--dr:${d.d[3]}">${d.dim?`<span class="dim">${d.dim}</span>`:''}${d.img?`<div class="ph"><img src="${d.img}" alt="" loading="lazy"></div>`:`<svg><use href="#d-${d.id}"/></svg>`}</div>`).join(''));
 const devEls=[...stage.querySelectorAll('.dev')];
 dlist.innerHTML=[...DEV,ALL].map((d,i)=>`<li><span class="n">${i<DEV.length?String(i+1).padStart(2,'0'):'—'}</span><strong>${bi(d.n[0],d.n[1])}</strong><p>${bi(d.r[0],d.r[1])}</p></li>`).join('');
 const dItems=[...dlist.children];let dStep=-1;
@@ -390,13 +401,13 @@ setDev(0);if(reduce)setDev(DEV.length);
 /* square orbits: tools on the inner rings, devices on the outer one */
 const sys=document.getElementById('sys');
 const RINGS=[
- {s:'min(24vmin,200px)',sp:.010,items:[['Fi','f-red'],['Cl','f-ink'],['Gp','']]},
- {s:'min(42vmin,350px)',sp:-.0065,items:[['Ps',''],['Ai',''],['Ae','f-ink']]},
- {s:'min(60vmin,500px)',sp:.0045,items:[['No',''],['Ji','f-red'],['Mi','']]},
+ {s:'min(24vmin,200px)',sp:.010,items:[['figma',''],['claude',''],['openai','']]},
+ {s:'min(42vmin,350px)',sp:-.0065,items:[['adobephotoshop',''],['adobeillustrator',''],['adobeaftereffects','']]},
+ {s:'min(60vmin,500px)',sp:.0045,items:[['notion',''],['jira',''],['miro','']]},
  {s:'min(80vmin,660px)',sp:-.003,dev:true,items:[['mbp',''],['ipad',''],['iph',''],['pods',''],['mouse','']]}
 ];
 const pos=f=>{f=((f%1)+1)%1;const s=Math.floor(f*4),t=f*4-s;return [[t,0],[1,t],[1-t,1],[0,1-t]][s].map(v=>(v*100).toFixed(2)+'%');};
-sys.innerHTML=RINGS.map((r,ri)=>`<div class="ring" style="--s:${r.s}">${r.items.map((it,k)=>{const [x,y]=pos(k/r.items.length+ri*.13);return `<span class="tile ${it[1]} ${r.dev?'dvt':''}" style="left:${x};top:${y}">${r.dev?`<svg><use href="#d-${it[0]}"/></svg>`:it[0]}</span>`;}).join('')}</div>`).join('')+'<div class="core"><span>Hassan</span></div>';
+sys.innerHTML=RINGS.map((r,ri)=>`<div class="ring" style="--s:${r.s}">${r.items.map((it,k)=>{const [x,y]=pos(k/r.items.length+ri*.13);return `<span class="tile ${it[1]} ${r.dev?'dvt':''}" style="left:${x};top:${y}">${r.dev?`<svg><use href="#d-${it[0]}"/></svg>`:lg(it[0])}</span>`;}).join('')}</div>`).join('')+'<div class="core"><span>Hassan</span></div>';
 const rings=[...sys.querySelectorAll('.ring')];const tiles=rings.map(r=>[...r.querySelectorAll('.tile')]);
 const hero=document.querySelector('.u-hero');
 
